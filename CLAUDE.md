@@ -73,7 +73,7 @@ starting work; it names the acceptance checks and the control pages that must no
 - **v1 shipped:** 2026-07-30 — 18 routes
 - **Fact-check pass 1:** 2026-07-31 — calendar dataset corrected against extension sources
 - **Succession sowing:** 2026-07-31 — repeating sowing runs; fixed the empty-month defect
-- **Analytics:** page views to Cloudflare Web Analytics; events to our cookie-free counter `https://e.franckj.com/s.js` (ops `events/README.md`), which replaced Plausible on 2026-10-25
+- **Analytics:** page views to Cloudflare Web Analytics and, since 2026-12-01, to our cookie-free counter too; events to that counter `https://e.franckj.com/s.js` (ops `events/README.md`), which replaced Plausible on 2026-10-25
 - Domain registered 2026-07-29 at Spaceship, zone `503472023b8afc3b3d7470e0db12a766` in the
   Cloudflare **Templatery** account (`caaea080dc96ef6541c3f5091718fe1e`)
 
@@ -162,7 +162,7 @@ disclosure above the links, which is how it renders.
 page: an inline queue stub (`window.plausible` / `window.events`), then
 `<script defer data-no-forms src="https://e.franckj.com/s.js">`. The site sends no custom events:
 the counter records clicks to other sites (`Outbound Link: Click`, with the URL) and file downloads
-by itself; `data-no-forms` keeps form submissions out. Page views: Cloudflare Web Analytics.
+by itself; `data-no-forms` keeps form submissions out. Page views: Cloudflare Web Analytics, and since 2026-12-01 the counter too (`data-pageviews="always"` on its tag, recorded as `pageview`).
 
 Two gotchas, both already handled:
 

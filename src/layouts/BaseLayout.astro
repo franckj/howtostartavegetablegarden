@@ -3,6 +3,7 @@ import '@/styles/tokens.css';
 import '@/styles/global.css';
 import { SITE, NAV, NAV_CTA, FOOTER_LEGAL, GUIDE_LINKS, humanDate } from '@/lib/site';
 import { lastChanged, SITE_CONTENT_PATHS } from '@/lib/updated';
+import zonesData from '@/data/zones.json';
 
 interface Props {
   title: string;
@@ -176,6 +177,23 @@ const graph = [
             {NAV.map((item) => <a href={item.href}>{item.label}</a>)}
           </nav>
           <a class="btn btn--cta" href={NAV_CTA.href}>{NAV_CTA.label}</a>
+          {/* Phone menu (below 860px): every main section, then the zone pages. */}
+          <details class="menu">
+            <summary aria-label="Open the menu"><span class="burger" aria-hidden="true"></span>Menu</summary>
+            <div class="mpanel">
+              <div class="mpanel__main">
+                <a href="/">Start here: the 9 steps</a>
+                {GUIDE_LINKS.map((g) => <a href={g.href}>{g.title}</a>)}
+                <a href="/glossary/">Glossary</a>
+                <a href="/resources/">Resources</a>
+              </div>
+              <p>Planting calendar by zone</p>
+              <div class="mpanel__two">
+                {zonesData.zones.map((z) => <a href={`/planting-calendar/zone-${z.zone}/`}>Zone {z.zone}</a>)}
+              </div>
+              <div class="mpanel__main"><a href="/about/">About</a></div>
+            </div>
+          </details>
         </div>
       </div>
     </header>

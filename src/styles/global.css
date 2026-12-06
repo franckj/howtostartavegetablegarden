@@ -245,18 +245,146 @@ blockquote p:last-child {
   outline-offset: 2px;
 }
 
-/* Mobile: no nav links at all — logo on the left, the green button on the right. */
+/* ---------- phone menu (below 860px; pattern from petcost.com) ---------- */
+
+.site-header {
+  position: relative;
+}
+
+.menu {
+  display: none;
+}
+
+.menu summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: 44px;
+  padding: 0 var(--sp-3);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-md);
+  font-weight: 640;
+  font-size: var(--fs-sm);
+  color: var(--ink);
+  background: var(--white);
+}
+
+.menu summary::-webkit-details-marker {
+  display: none;
+}
+
+.burger,
+.burger::before,
+.burger::after {
+  display: block;
+  width: 18px;
+  height: 2px;
+  background: var(--ink);
+  border-radius: 2px;
+  position: relative;
+}
+
+.burger::before,
+.burger::after {
+  content: '';
+  position: absolute;
+  left: 0;
+}
+
+.burger::before {
+  top: -6px;
+}
+
+.burger::after {
+  top: 6px;
+}
+
+.menu[open] .burger {
+  background: transparent;
+}
+
+.menu[open] .burger::before {
+  top: 0;
+  transform: rotate(45deg);
+}
+
+.menu[open] .burger::after {
+  top: 0;
+  transform: rotate(-45deg);
+}
+
+.mpanel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  z-index: 20;
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.12);
+  padding: var(--sp-2) var(--sp-5) var(--sp-5);
+  max-height: calc(100vh - 70px);
+  overflow-y: auto;
+}
+
+.mpanel p {
+  margin: var(--sp-3) 0 var(--sp-1);
+  font-size: var(--fs-xs);
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.mpanel__two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 var(--sp-3);
+}
+
+.mpanel a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--border);
+}
+
+.mpanel__main a {
+  font-weight: 620;
+}
+
+/* Below 860px: the nav links move into the Menu panel. */
+@media (max-width: 860px) {
+  .nav {
+    display: none;
+  }
+
+  .menu {
+    display: block;
+  }
+
+  .site-header__right {
+    gap: var(--sp-3);
+  }
+}
+
 @media (max-width: 780px) {
   .site-header__inner {
     min-height: 68px;
   }
 
-  .nav {
-    display: none;
-  }
-
   .brand__name {
     font-size: 0.9375rem;
+  }
+}
+
+/* Narrow phones: no room for both buttons, so "Start here" lives in the menu. */
+@media (max-width: 480px) {
+  .btn--cta {
+    display: none;
   }
 }
 
@@ -267,6 +395,14 @@ blockquote p:last-child {
 .page-head {
   padding-top: var(--sp-7);
   padding-bottom: var(--sp-5);
+}
+
+/* Phones: less air above the H1, so the answer, steps or tool reach the first screen. */
+@media (max-width: 620px) {
+  .page-head {
+    padding-top: var(--sp-5);
+    padding-bottom: var(--sp-4);
+  }
 }
 
 .eyebrow {
@@ -379,6 +515,70 @@ blockquote p:last-child {
   .toc ol {
     columns: 1;
   }
+}
+
+/* ---------- numbered step list (how-to pages) ---------- */
+
+.steps-list {
+  border-color: var(--leaf-border);
+}
+
+.steps-list h2 {
+  color: var(--leaf-dark);
+}
+
+.steps-list ol {
+  columns: 1;
+  font-size: var(--fs-body);
+  padding-left: 1.6em;
+}
+
+.steps-list li {
+  margin-bottom: 0;
+  padding: 0.45em 0 0.45em var(--sp-1);
+  line-height: 1.5;
+}
+
+.steps-list li::marker {
+  font-weight: 700;
+  color: var(--leaf);
+}
+
+.steps-list a {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.steps-list__also {
+  margin: var(--sp-3) 0 0;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+
+.steps-list__also a {
+  font-weight: 400;
+  color: var(--ink-soft);
+  text-decoration: underline;
+}
+
+/* Each step H2 carries its number, matching the list above. */
+.numbered-steps {
+  counter-reset: step;
+}
+
+.numbered-steps > h2 {
+  counter-increment: step;
+}
+
+.numbered-steps > h2::before {
+  content: 'Step ' counter(step);
+  display: block;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--leaf);
+  margin-bottom: var(--sp-1);
 }
 
 /* ---------- tables ---------- */

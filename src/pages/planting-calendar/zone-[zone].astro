@@ -104,7 +104,6 @@ const crumbs = [
 ];
 
 const tocItems = [
-  { id: 'chart', label: `Zone ${zone.zone} planting chart` },
   { id: 'month-by-month', label: 'Month by month' },
   { id: 'crop-by-crop', label: 'Every crop, sowing to harvest' },
   { id: 'sub-zones', label: `Zone ${zone.zone}a vs ${zone.zone}b` },
@@ -234,12 +233,6 @@ const imageSchema = {
       </p>
     </AnswerBox>
 
-    <Toc items={tocItems} ordered={false} />
-
-    <p>
-      Typical regions in zone {zone.zone}: {zone.regions}.
-    </p>
-
     <h2 id="chart">Zone {z} planting chart</h2>
     <figure class="zone-chart">
       <a href={ganttPath(z)}>
@@ -248,7 +241,7 @@ const imageSchema = {
           alt={imageAlt}
           width={GANTT_FULL.width}
           height={GANTT_FULL.height}
-          loading="lazy"
+          loading="eager"
           decoding="async"
         />
       </a>
@@ -268,6 +261,12 @@ const imageSchema = {
         ))
       }
     </nav>
+
+    <Toc items={tocItems} ordered={false} />
+
+    <p>
+      Typical regions in zone {zone.zone}: {zone.regions}.
+    </p>
 
     <h2 id="month-by-month">Month by month in zone {zone.zone}</h2>
     <p>

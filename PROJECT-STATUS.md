@@ -193,3 +193,4 @@ Needs Franck: headshot, optional potager photo + year, confirmation of the autho
 - Blueprint note: "checklist-ification of pillar + share card" is model-generalizable
 
 - 2026-10-26: zone pages v2 +42-day verdict written, `docs/seo/2026-10-26-zone-v2-verdict.md`. P1 hit (2,257 image impressions), P2/P4/P5 missed, P3/P6 not measurable. Measurement window closed.
+- 2026-12-06: page types checked against Google for each page's main search (`research/page-types-2026-12-06.md`). Branch `page-types-2026-12-06`, not deployed: numbered steps on home and seeds-indoors, tool first on the calendar hub, chart up on zone pages, phone menu added sitewide. Waits for Franck: deploy.

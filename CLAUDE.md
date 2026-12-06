@@ -107,8 +107,12 @@ After a meaningful content change: `node scripts/indexnow.mjs` (key file already
 ## Header, footer and nav
 
 - Header: logo left, site title as two stacked spans (`.brand__name`), nav links + green CTA
-  right. **Below 780px `.nav` is `display: none`** — mobile is logo + button only, by request.
-  Adding a nav item means editing `NAV` in `src/lib/site.ts`; it will not show on mobile.
+  right. **Below 860px `.nav` is hidden and a "Menu" button (`details.menu`, petcost.com
+  pattern) opens a panel**: "Start here: the 9 steps", every `GUIDE_LINKS` page, glossary,
+  resources, the 8 zone pages (two columns) and About, each link a 44px tap target (Franck's
+  phone-menu rule, 2026-12-06; replaces the old logo + button only mobile header). Below 480px
+  the green CTA is hidden because both buttons do not fit; "Start here" is the menu's first link.
+  Adding a nav item means editing `NAV` in `src/lib/site.ts` and the panel in `BaseLayout.astro`.
 - `NAV_CTA` is the green button, always visible.
 - Footer sits on `--leaf-dark` and has its own on-dark token ramp (`--footer-*`) in
   `tokens.css`. Do not reuse the light-theme text colours there.
@@ -294,6 +298,28 @@ the city table on the same page. Zones 3–5 still name states only.
 **`llms.txt` fixed:** its summary line claimed dates were "derived from USDA hardiness zone frost
 dates" — the claim fact-check pass 1 removed everywhere else. It now lists the new sections per
 zone and a computed same-zone frost-spread fact.
+
+## Page types by search (branch `page-types-2026-12-06`, not deployed)
+
+Each page's opening was checked against what Google shows for its main search (DataForSEO,
+Google US desktop, 2026-12-06; table in `research/page-types-2026-12-06.md`). Changed:
+
+- **Home** ("how to start a vegetable garden" rewards numbered steps): the answer box keeps its
+  first paragraph; the second ("the nine steps below...") is replaced by a numbered list of the
+  9 steps built from `howTo.steps` (`.steps-list`), and each step H2 carries "Step N" from a CSS
+  counter (`.numbered-steps`). "Planting depth and spacing at a glance" is now an H3 inside
+  step 7 so the counter counts exactly 9; its anchor id is unchanged.
+- **Seeds indoors** ("how to start seeds indoors" rewards step-by-step): a 6-step numbered
+  overview linking to the sections now opens the body; the auto TOC is off (`toc: false`).
+- **Calendar hub** (tool page): one-line intro, then the tool; the "how the calendar works"
+  box moved below the tool.
+- **Zone pages** (chart and zone calendars win): the chart and month nav sit right under the
+  "at a glance" box, before the TOC; the chart image loads eagerly.
+- Phones (≤620px): less padding above the H1 (`.page-head`).
+
+Kept: easiest vegetables (already a ranked list with its basis and a table), raised beds vs
+containers vs in-ground (verdict first, side-by-side table), glossary (A to Z glossary is what
+ranks), resources (a local-help hub by design; see the research file for the tool-list proposal).
 
 ## Google site name and favicon
 

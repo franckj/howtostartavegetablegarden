@@ -2,7 +2,6 @@
 import { getEntry, render } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import AnswerBox from '@/components/AnswerBox.astro';
-import Toc from '@/components/Toc.astro';
 import Faq from '@/components/Faq.astro';
 import NextSteps from '@/components/NextSteps.astro';
 import { SITE, GUIDE_LINKS, faqSchema } from '@/lib/site';
@@ -17,12 +16,9 @@ const d = entry.data;
 
 const h2s = headings.filter((h) => h.depth === 2);
 
-// Markdown headings, plus the two sections rendered by this page rather than the body.
-const tocItems = [
-  ...h2s.map((h) => ({ id: h.slug, label: h.text })),
-  { id: 'what-it-costs-to-start', label: 'What it costs to start' },
-  { id: 'faq-heading', label: 'Frequently asked questions' },
-];
+// The 9 steps, numbered, straight under the answer: a "how to" search rewards a step list.
+// Each step links to its H2; the H2s carry the same numbers (CSS counter in global.css).
+const steps = d.howTo!.steps.map((s) => ({ id: s.anchor, label: s.name }));
 
 // Fail the build rather than ship HowTo schema pointing at anchors that do not exist.
 const slugs = new Set(h2s.map((h) => h.slug));
@@ -76,9 +72,20 @@ const howToSchema = {
       {d.answer.map((p) => <p>{p}</p>)}
     </AnswerBox>
 
-    <Toc items={tocItems} heading="On this page" ordered={false} />
+    <nav class="toc steps-list" aria-labelledby="steps-heading">
+      <h2 id="steps-heading">The {steps.length} steps, in order</h2>
+      <ol>
+        {steps.map((s) => <li><a href={`#${s.id}`}>{s.label}</a></li>)}
+      </ol>
+      <p class="steps-list__also">
+        Also on this page:
+        <a href="#planting-depth-and-spacing-at-a-glance">depth and spacing table</a> &middot;
+        <a href="#what-it-costs-to-start">what it costs to start</a> &middot;
+        <a href="#faq-heading">frequently asked questions</a>
+      </p>
+    </nav>
 
-    <article>
+    <article class="numbered-steps">
       <Content />
     </article>
 

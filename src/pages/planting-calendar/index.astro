@@ -116,19 +116,21 @@ const datasetSchema = {
   </div>
 
   <div class="wrap prose">
-    <AnswerBox label="How to use this">
+    <p>
+      Pick your zone and a month to see what to start indoors, direct sow or transplant. Zone
+      unknown? Look it up by ZIP code on the
+      <a href="https://planthardiness.ars.usda.gov/" rel="noopener" target="_blank"
+        >USDA Plant Hardiness Zone Map</a
+      >.
+    </p>
+
+    <h2 id="what-to-plant" class="mt-0">What to plant this month</h2>
+    <CalendarTool />
+
+    <AnswerBox label="How the calendar works">
       <p>
-        Pick your USDA hardiness zone and a month to see exactly what to start indoors,
-        direct sow or transplant that month. Windows are calculated from each zone's average
-        last spring frost and first fall frost, across the 12 crops most first gardens grow.
-      </p>
-      <p>
-        Do not know your zone? Enter your ZIP code on the
-        <a
-          href="https://planthardiness.ars.usda.gov/"
-          rel="noopener"
-          target="_blank">USDA Plant Hardiness Zone Map</a
-        >, last revised in 2023.
+        Windows are calculated from each zone's average last spring frost and first fall
+        frost, across the 12 crops most first gardens grow.
       </p>
       <p>
         One caveat worth reading before you plant anything: a hardiness zone describes
@@ -138,9 +140,6 @@ const datasetSchema = {
         dropdowns.
       </p>
     </AnswerBox>
-
-    <h2 id="what-to-plant">What to plant this month</h2>
-    <CalendarTool />
 
     <h2 id="zone-pages">Full calendar for your zone</h2>
     <p>

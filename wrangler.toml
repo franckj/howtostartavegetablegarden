@@ -1,0 +1,10 @@
+# Pages project config (source of truth for this project's Cloudflare settings once deployed).
+# Only job: the HITS service binding to the events counter's request log (ops events/README.md).
+name = "howtostartavegetablegarden"
+pages_build_output_dir = "dist"
+compatibility_date = "2025-01-01"
+
+[[services]]
+binding = "HITS"
+service = "ops-events"
+entrypoint = "Hits"

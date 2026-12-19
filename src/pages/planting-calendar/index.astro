@@ -9,6 +9,7 @@ import {
 } from '@/lib/calendar';
 import { SITE, faqSchema, breadcrumbSchema, humanDate } from '@/lib/site';
 import { lastChanged } from '@/lib/updated';
+import { whenPages } from '@/lib/whenToPlant';
 
 const path = '/planting-calendar/';
 const dateModified = lastChanged(
@@ -156,6 +157,12 @@ const datasetSchema = {
         ))
       }
     </div>
+
+    <h2 id="when-to-plant">When to plant one crop</h2>
+    <p>Every zone and {whenPages[0].cityRows.length} US cities on one page per crop:</p>
+    <ul class="crop-links">
+      {whenPages.map((p) => <li><a href={p.path}>When to plant {p.many}</a></li>)}
+    </ul>
 
     <h2 id="frost-dates">Frost dates and season length by zone</h2>
     <div class="table-wrap">

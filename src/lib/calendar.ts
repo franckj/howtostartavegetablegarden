@@ -5,7 +5,12 @@ export type Method = 'indoors' | 'direct' | 'transplant';
 
 export interface CropAction {
   method: Method;
+  /** Weeks relative to the frost date named by `from` (default: the last spring frost). */
   weeks: [number, number];
+  /** 'first' = counted from the first fall frost (fall-planted crops such as garlic). */
+  from?: 'last' | 'first';
+  /** Overrides the method label, e.g. "Plant cloves". */
+  label?: string;
 }
 
 export interface Crop {
@@ -138,39 +143,41 @@ export interface WindowEntry {
  * is only ever a default guess at these two numbers — see zones.json.
  */
 export function windowsFor(lastFrostDay: number, firstFrostDay: number): WindowEntry[] {
+  return crops.flatMap((crop) => cropWindows(crop, lastFrostDay, firstFrostDay));
+}
+
+/** The planting windows of one crop for a pair of frost dates (see windowsFor). */
+export function cropWindows(crop: Crop, lastFrostDay: number, firstFrostDay: number): WindowEntry[] {
   const out: WindowEntry[] = [];
-
-  for (const crop of crops) {
-    for (const action of crop.actions) {
-      const startDay = lastFrostDay + action.weeks[0] * 7;
-      const endDay = lastFrostDay + action.weeks[1] * 7;
-      out.push({
-        crop,
-        method: action.method,
-        label: METHOD_LABEL[action.method],
-        window: `${formatDay(startDay)} - ${formatDay(endDay)}`,
-        startDay,
-        endDay,
-        fall: false,
-      });
-    }
-
-    if (crop.fallSow) {
-      // Back off the first frost by the slowest maturity plus a 14-day buffer.
-      const endDay = firstFrostDay - (crop.daysToHarvest[1] + 14);
-      const startDay = endDay - 14;
-      out.push({
-        crop,
-        method: 'direct',
-        label: 'Direct sow for a fall crop',
-        window: `${formatDay(startDay)} - ${formatDay(endDay)}`,
-        startDay,
-        endDay,
-        fall: true,
-      });
-    }
+  for (const action of crop.actions) {
+    const base = action.from === 'first' ? firstFrostDay : lastFrostDay;
+    const startDay = base + action.weeks[0] * 7;
+    const endDay = base + action.weeks[1] * 7;
+    out.push({
+      crop,
+      method: action.method,
+      label: action.label ?? METHOD_LABEL[action.method],
+      window: `${formatDay(startDay)} - ${formatDay(endDay)}`,
+      startDay,
+      endDay,
+      fall: action.from === 'first',
+    });
   }
 
+  if (crop.fallSow) {
+    // Back off the first frost by the slowest maturity plus a 14-day buffer.
+    const endDay = firstFrostDay - (crop.daysToHarvest[1] + 14);
+    const startDay = endDay - 14;
+    out.push({
+      crop,
+      method: 'direct',
+      label: 'Direct sow for a fall crop',
+      window: `${formatDay(startDay)} - ${formatDay(endDay)}`,
+      startDay,
+      endDay,
+      fall: true,
+    });
+  }
   return out;
 }
 

@@ -16,6 +16,7 @@ import {
 import { GANTT_FULL, ganttPath, ganttOgPath } from '@/lib/gantt';
 import { SITE, GUIDE_LINKS, faqSchema, breadcrumbSchema, humanDate } from '@/lib/site';
 import { lastChanged } from '@/lib/updated';
+import { whenPageFor } from '@/lib/whenToPlant';
 
 export const getStaticPaths: GetStaticPaths = () =>
   zones.map((zone) => ({ params: { zone: String(zone.zone) }, props: { zone } }));
@@ -375,6 +376,7 @@ const imageSchema = {
                 <th scope="row">
                   {r.crop.name}
                   <a class="row-sub" href={`/companion-planting/${r.crop.slug}/`}>Companions</a>
+                  {whenPageFor(r.crop.slug) && <a class="row-sub" href={whenPageFor(r.crop.slug)!.path}>When to plant</a>}
                 </th>
                 <td>{r.indoors ?? '-'}</td>
                 <td style="white-space:normal">{r.outdoors}</td>

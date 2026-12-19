@@ -12,6 +12,7 @@ import {
 } from '@/lib/companions';
 import { GUIDE_LINKS, faqSchema, breadcrumbSchema, humanDate } from '@/lib/site';
 import { lastChanged } from '@/lib/updated';
+import { whenPageFor } from '@/lib/whenToPlant';
 
 export const getStaticPaths: GetStaticPaths = () =>
   companionPages.map((page) => ({ params: { crop: page.crop.slug }, props: { page } }));
@@ -184,6 +185,7 @@ const next = [
       {crop.name} spacing: {crop.spacingIn} inches in the row, rows {crop.rowSpacingIn} inches apart, {crop.depthIn} inch deep,
       {' '}{crop.sunHours} hours of sun. Dates are for a typical last frost in each zone; the
       {' '}<a href="/planting-calendar/">planting calendar</a> recalculates them from your own frost dates.
+      {whenPageFor(crop.slug) && <> Dates for {whenPageFor(crop.slug)!.cityRows.length} US cities: <a href={whenPageFor(crop.slug)!.path}>when to plant {many}</a>.</>}
     </p>
     <div class="table-wrap">
       <table>

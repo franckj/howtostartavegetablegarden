@@ -415,7 +415,7 @@ Do not paper over it with inline `style=` on the `th` (v1 did, in five files; re
 `/` · `/planting-calendar/` · `/planting-calendar/zone-3/` … `zone-10/` ·
 `/easiest-vegetables-for-beginners/` · `/raised-beds-vs-containers-vs-in-ground/` ·
 `/starting-seeds-indoors/` · `/glossary/` · `/resources/` · `/about/` · `/contact/` ·
-`/privacy-policy/` · `/terms-of-service/` · `/companion-planting/` + 12 crop pages · `/when-to-plant/` + 6 crops · `/404.html` · `/llms.txt`
+`/privacy-policy/` · `/terms-of-service/` · `/companion-planting/` + 12 crop pages · 6 `/when-to-plant/<crop>/` pages (no hub) · `/404.html` · `/llms.txt`
 
 Build-time assets (not pages, not in the sitemap as URLs): `/img/planting-calendar/zone-N.png`,
 `zone-N-og.png`, `zone-N.json` for N = 3…10. The PNGs are listed as `<image:image>` entries on

@@ -1,0 +1,243 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import AnswerBox from '@/components/AnswerBox.astro';
+import Faq from '@/components/Faq.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import NextSteps from '@/components/NextSteps.astro';
+import { MONTHS, monthOf, formatDay, dataSources, zonesMeta } from '@/lib/calendar';
+import { formatMonthDay, citiesMeta } from '@/lib/cities';
+import { whenPages, weeksPhrase, type WhenPage, type Rule } from '@/lib/whenToPlant';
+import type { CropAction } from '@/lib/calendar';
+import { companionPageFor } from '@/lib/companions';
+import { GUIDE_LINKS, faqSchema, breadcrumbSchema, humanDate } from '@/lib/site';
+import { lastChanged } from '@/lib/updated';
+
+export const getStaticPaths: GetStaticPaths = () =>
+  whenPages.map((page) => ({ params: { crop: page.path.split('/')[2] }, props: { page } }));
+
+const { page } = Astro.props as { page: WhenPage };
+const { crop, one, many, columns, zoneRows, cityRows, rareFrost, noRule, rules, harvestNote, noRuleNote } = page;
+const dateModified = lastChanged([
+  'src/pages/when-to-plant/[crop].astro', 'src/lib/whenToPlant.ts', 'src/data/crops.json', 'src/data/more-crops.json',
+  'src/data/zones.json', 'src/data/cities.json', 'src/lib/calendar.ts',
+], '2026-12-19');
+const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
+const frostName = (a: CropAction, your = true) =>
+  `${your ? 'your' : 'the'} average ${a.from === 'first' ? 'first fall' : 'last spring'} frost`;
+
+const title = `When to Plant ${cap(many)}: Dates by Zone and City (Zones ${page.zoneSpan})`;
+const h1 = `When to plant ${many}: dates by zone and city`;
+
+const indoors = crop.actions.find((a) => a.method === 'indoors');
+const outdoor = crop.actions.find((a) => a.method !== 'indoors')!;
+const outLabel = (a: CropAction) => a.label ?? (a.method === 'transplant' ? 'Plant seedlings outdoors' : 'Sow outdoors');
+const fallFrost = (rules ?? []).some((r) => r.actions.some((a) => a.from === 'first'));
+const springOnly = !rules || rules.every((r) => r.actions.every((a) => a.from !== 'first'));
+const before = outdoor.weeks[1] <= 0;
+const z = (n: number) => zoneRows.find((r) => r.zone.zone === n)!;
+const outWin = (n: number) => z(n).windows.find((w) => w.method !== 'indoors');
+const zr = (r: Rule) => (r.zones[0] === r.zones[1] ? `Zone ${r.zones[0]}` : `Zones ${r.zones[0]}-${r.zones[1]}`);
+const ruleText = (r: Rule) => r.actions.filter((a) => a.method !== 'indoors').map((a) => `${outLabel(a).toLowerCase()} ${weeksPhrase(a.weeks, frostName(a, false))}`).join(', then ');
+
+// The short answer is generated from the data, so it cannot disagree with the tables.
+const soil = crop.minSoilTempF ? ` Soil should be at least ${crop.minSoilTempF}°F.` : '';
+const examples = [4, 6, 8].filter((n) => outWin(n)).map((n) => `${outWin(n)!.window} in zone ${n}`);
+const answer = rules && rules.length > 1
+  ? [
+      `It depends on your zone. ${rules.map((r) => `${zr(r)}: ${ruleText(r)}.`).join(' ')}${soil}`,
+      `That is ${listOf(examples)}. Find your zone or your city below.`,
+    ]
+  : [
+      `${outLabel(outdoor)} ${weeksPhrase(outdoor.weeks, frostName(outdoor))}${indoors ? `, from seeds started indoors ${weeksPhrase(indoors.weeks, 'that frost')}` : ''}.${soil}`,
+      `That is ${listOf(examples)}. Find your zone or your city below${rules ? '' : ', or enter your own frost dates in the planting calendar'}.`,
+    ];
+function listOf(xs: string[]) { return xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs.at(-1)}`; }
+
+const months = (r: (typeof zoneRows)[number]) => {
+  const w = r.windows.find((e) => e.method !== 'indoors');
+  if (!w) return null;
+  const a = MONTHS[monthOf(w.startDay)], b = MONTHS[monthOf(w.endDay)];
+  return a === b ? a : `${a} or ${b}`;
+};
+const companion = companionPageFor(crop.slug);
+const uncovered = zoneRows.filter((r) => !r.windows.length).map((r) => r.zone.zone);
+
+const faqs = [
+  {
+    q: `What month do you plant ${many}?`,
+    a: `It depends on your ${springOnly ? 'last spring' : 'first fall'} frost date. ${zoneRows.filter((r) => months(r)).map((r) => `Zone ${r.zone.zone}: ${months(r)}`).join('. ')}.${uncovered.length ? ` Zone${uncovered.length > 1 ? 's' : ''} ${uncovered.join(' and ')}: see the note below the zone table.` : ''} These use each zone's typical frost dates; a city's own dates can be weeks earlier or later.`,
+  },
+  ...(indoors
+    ? [{
+        q: `When do you start ${one.toLowerCase()} seeds indoors?`,
+        a: `${cap(weeksPhrase(indoors.weeks, 'your average last spring frost'))}. In zone 6, where the typical last frost is around ${z(6).zone.lastFrost}, that is ${z(6).windows.find((w) => w.method === 'indoors')!.window}. Sow ${crop.depthIn} inch deep.`,
+      }]
+    : []),
+  ...(springOnly && !rules
+    ? [{
+        q: `Can you plant ${many} before the last frost?`,
+        a: before
+          ? `Yes. ${cap(many)} are a cool-season crop: they go out ${weeksPhrase(outdoor.weeks, 'the average last frost')}, while light frosts are still possible.`
+          : crop.season === 'warm'
+            ? `No. ${cap(many)} are a warm-season crop and frost kills them. Plant ${weeksPhrase(outdoor.weeks, 'the average last frost')}: the average date still has a 50% chance of one more frost after it.`
+            : `Plant ${weeksPhrase(outdoor.weeks, 'the average last frost')}.`,
+      }]
+    : []),
+  ...(rules ? rules.filter((r) => r.note).map((r) => ({ q: `Why plant ${many} at this time in ${zr(r).toLowerCase()}?`, a: `${r.note} Source: ${r.source_name}.` })) : []),
+  {
+    q: `How long do ${many} take to harvest?`,
+    a: `${harvestNote ?? `${crop.daysToHarvest[0]} to ${crop.daysToHarvest[1]} days${outdoor.method === 'transplant' ? ' from planting out' : ''}.`} ${crop.watchOut}`,
+  },
+];
+
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Planting calendar', path: '/planting-calendar/' },
+  { name: `When to plant ${many}`, path: page.path },
+];
+const description = `When to plant ${many} in zones ${page.zoneSpan.replace('-', ' to ')} and ${cityRows.length} US cities: ${indoors ? 'when to start seeds indoors, ' : ''}when to plant outdoors and when to expect a harvest, from NOAA frost dates.`;
+
+const cropSources = page.sources.length ? page.sources : dataSources.filter((s) => !/Succession/.test(s.name));
+const next = [
+  ...(companion ? [{ href: companion.path, title: `${one} companion plants`, blurb: `What to grow with ${many}, and what to keep away, with the evidence for each.` }] : []),
+  GUIDE_LINKS.find((g) => g.href === '/planting-calendar/')!,
+  GUIDE_LINKS.find((g) => g.href === (indoors ? '/starting-seeds-indoors/' : '/easiest-vegetables-for-beginners/'))!,
+];
+---
+
+<BaseLayout {title} {description} path={page.path} {dateModified} schema={[faqSchema(faqs), breadcrumbSchema(crumbs)]}>
+  <Breadcrumbs items={crumbs} />
+
+  <div class="wrap page-head prose">
+    <p class="eyebrow">When to plant</p>
+    <h1>{h1}</h1>
+    <p class="updated">Last updated {humanDate(dateModified)}</p>
+  </div>
+
+  <div class="wrap prose">
+    <AnswerBox>
+      {answer.map((p) => <p>{p}</p>)}
+    </AnswerBox>
+
+    <h2 id="by-zone">When to plant {many} in each zone</h2>
+    <p>Dates for each zone's typical {fallFrost ? 'first fall' : 'last spring'} frost. Click a zone for its full month-by-month calendar.</p>
+    <div class="table-wrap">
+      <table class="when-table">
+        <thead>
+          <tr>
+            <th scope="col">Zone</th>
+            <th scope="col">Typical {fallFrost ? 'first' : 'last'} frost</th>
+            {columns.map((c) => <th scope="col">{c}</th>)}
+            {!harvestNote && <th scope="col">Harvest</th>}
+          </tr>
+        </thead>
+        <tbody>
+          {zoneRows.map((r) => (
+            <tr>
+              <th scope="row"><a href={`/planting-calendar/zone-${r.zone.zone}/`}>Zone {r.zone.zone}</a></th>
+              <td>{fallFrost ? r.zone.firstFrost : r.zone.lastFrost}</td>
+              {columns.map((c) => <td>{r.windows.find((w) => w.label === c)?.window ?? '-'}</td>)}
+              {!harvestNote && <td>{r.harvest}</td>}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    {harvestNote && <p><strong>Harvest:</strong> {harvestNote}</p>}
+
+    <h2 id="by-city">When to plant {many} in {cityRows.length} US cities</h2>
+    <p>
+      A zone is a winter rating, not a frost date, and cities in the same zone can be weeks apart.
+      These rows use each city's own last and first frost dates from NOAA's 1991-2020 normals,
+      earliest first. "Use these dates" opens the planting calendar for every other crop.
+    </p>
+    <div class="table-wrap">
+      <table class="when-table">
+        <thead>
+          <tr>
+            <th scope="col">City</th>
+            <th scope="col">Zone</th>
+            <th scope="col">{fallFrost ? 'First' : 'Last'} frost</th>
+            {columns.map((c) => <th scope="col">{c}</th>)}
+          </tr>
+        </thead>
+        <tbody>
+          {cityRows.map((r) => (
+            <tr>
+              <th scope="row">
+                {r.city.city}, {r.city.state}
+                {r.link && <a class="row-sub" href={r.link}>Use these dates</a>}
+              </th>
+              <td><a href={`/planting-calendar/zone-${r.city.zone}/`}>{r.city.subzone ?? r.city.zone}</a></td>
+              <td>{formatMonthDay(fallFrost ? r.city.firstFrost.p50! : r.city.lastFrost.p50!)}</td>
+              {columns.map((c) => <td>{r.windows.find((w) => w.label === c)?.window ?? '-'}</td>)}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    {rareFrost.length > 0 && (
+      <p>
+        Not listed: {rareFrost.map((c) => `${c.city} (frost in ${c.freezeChancePct}% of years)`).join(', ')}.
+        Frost is rare there, so a "last frost" date says little; plant by the season instead.
+      </p>
+    )}
+
+    {springOnly && !rules && (
+      <>
+        <h2 id="why">Why {before ? 'before' : 'after'} the last frost</h2>
+        <p>
+          An average last frost date is the day with a 50% chance of one more frost after it, so it is a
+          coin flip, not a safe date.
+          {before
+            ? ` ${cap(many)} handle light frost, which is why they go out ${weeksPhrase(outdoor.weeks, 'it')}.`
+            : ` ${cap(many)} are tender, which is why they go out ${weeksPhrase(outdoor.weeks, 'it')}.`}
+          {' '}Each zone page lists safer dates for its cities, with a 30% and a 10% chance of a later frost.
+        </p>
+      </>
+    )}
+    {rules && (
+      <>
+        <h2 id="why">Where these dates come from</h2>
+        <p>
+          Extension services give the timing for {many} {rules.length > 1 ? 'differently by region' : 'in their own words'}.
+          This is the rule used for each zone, with the line it comes from.
+        </p>
+        <div class="table-wrap">
+          <table class="companions">
+            <thead><tr><th scope="col">Zones</th><th scope="col">Rule</th><th scope="col">Source says</th></tr></thead>
+            <tbody>
+              {rules.map((r) => (
+                <tr>
+                  <th scope="row">{zr(r)}</th>
+                  <td>{cap(ruleText(r))}.</td>
+                  <td>"{r.quote}" <a class="src" href={r.url} rel="noopener">{r.source_name}</a></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        {uncovered.length > 0 && (
+          <p>{noRuleNote ?? `The sources we checked give no rule for zone${uncovered.length > 1 ? 's' : ''} ${uncovered.join(' and ')}, so we show no dates there.`}{noRule.length ? ` Cities left out for this reason: ${noRule.map((c) => `${c.city}, ${c.state}`).join('; ')}.` : ''}</p>
+        )}
+      </>
+    )}
+    <p>
+      {one} basics: {crop.spacingIn} inches apart in the row, rows {crop.rowSpacingIn} inches apart,
+      {rules ? ` ${crop.depthIn},` : ` seed ${crop.depthIn} inch deep,`} {crop.sunHours} hours of sun. {crop.watchOut}
+    </p>
+
+    <Faq {faqs} />
+
+    <h2 id="sources">Sources</h2>
+    <ul class="sources">
+      {cropSources.map((s) => <li><a href={s.url} rel="noopener">{s.name}</a>{s.used_for ? `: ${s.used_for[0].toLowerCase()}${s.used_for.slice(1)}` : ''}</li>)}
+      {citiesMeta.sources.map((s: { name: string; url: string }) => <li><a href={s.url} rel="noopener">{s.name}</a></li>)}
+    </ul>
+    <p>Zone frost dates: {zonesMeta.note}</p>
+
+    <NextSteps links={next} heading="Keep going" />
+  </div>
+</BaseLayout>

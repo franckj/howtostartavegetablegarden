@@ -4,6 +4,7 @@ import { zones } from '@/lib/calendar';
 import { citiesForZone, hasTypicalFrost, dayOfYear, formatMonthDay } from '@/lib/cities';
 import { ganttPath } from '@/lib/gantt';
 import { SITE } from '@/lib/site';
+import { whenPages } from '@/lib/whenToPlant';
 import { companionPages } from '@/lib/companions';
 import { lastChanged, SITE_CONTENT_PATHS } from '@/lib/updated';
 
@@ -56,6 +57,12 @@ ${zones
     (z) =>
       `- [Zone ${z.zone} planting calendar (${z.zone}a & ${z.zone}b)](${SITE.origin}/planting-calendar/zone-${z.zone}/): Month-by-month planting windows for zone ${z.zone}, a planting chart image (${SITE.origin}${ganttPath(z.zone)}), what the ${z.zone}a/${z.zone}b letter does and does not mean, and NOAA 1991-2020 frost dates at 50/30/10% probability for ${citiesForZone(z.zone).map((c) => `${c.city}, ${c.state}`).join('; ')}. Default zone approximation: last frost ${z.lastFrost}, first frost ${z.firstFrost}, ${z.seasonDays} frost-free days.`
   )
+  .join('\n')}
+
+## When to plant
+
+${whenPages
+  .map((p) => `- [When to plant ${p.many}](${SITE.origin}${p.path}): ${p.columns.join(' and ').toLowerCase()} dates for zones ${p.zoneSpan} and ${p.cityRows.length} US cities, computed from NOAA 1991-2020 frost normals.`)
   .join('\n')}
 
 ## Companion planting

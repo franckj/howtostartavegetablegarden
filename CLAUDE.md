@@ -340,6 +340,15 @@ ranks), resources (a local-help hub by design; see the research file for the too
   the zone pages' crop table links back ("Companions" under each crop name). Hub is in `GUIDE_LINKS`.
 - Page type: "X companion plants" ranks lists with a best/worst table; answer box + tables first.
 
+## When to plant pages (built 2026-12-19, plan: ops `strategy/2026-12-19-howtostartavegetablegarden-plan.md` phase 2)
+
+6 pages at `/when-to-plant/<crop>/`: tomatoes, peppers, onions, potatoes, garlic, strawberries (`src/pages/when-to-plant/[crop].astro`, `src/lib/whenToPlant.ts`).
+- Page type: Google's top 10 for "when to plant tomatoes" (DataForSEO, 2026-12-19) is a one-line answer (after the last frost, soil temperature) then detail, so: generated answer box, a zone table, a city table, FAQs.
+- **Every date is computed** through `cropWindows()` in `calendar.ts` (split out of `windowsFor`, output unchanged; check-calendar 0 failures) from a zone's frost dates or a city's NOAA p50 dates in `cities.json`. Cities where frost is rare (under 50% of years) are left out and named.
+- Tomatoes, peppers, onions use `crops.json`. **Potatoes, garlic, strawberries live in `src/data/more-crops.json` only**, so the 12-crop calendar, zone pages and charts are untouched. Their timing is a rule per zone range, each with `source_name`, `url`, `quote` (the build throws without them); `CropAction.from: 'first'` counts weeks from the first fall frost (garlic). Zones with no sourced rule show no dates and say why (potatoes 9-10, strawberries 8-10).
+- Data built from `research/when-to-plant-extra-crops-2026-12-19-pass1.json` and its separate check `...-check.json` (91 yes, 10 partly, 0 no, $0). No source gives garlic or strawberry timing in weeks from the average frost date: those weeks are our reading of the source's months, and each rule's note says so on the page.
+- Linked from the planting calendar hub (list), the zone pages' crop table ("When to plant" under tomato, pepper, onion), the companion crop pages and `llms.txt`.
+
 ## Google site name and favicon
 
 Google's site-name line comes from, in priority order: `WebSite` structured data `name`,
@@ -401,12 +410,12 @@ Do not paper over it with inline `style=` on the `th` (v1 did, in five files; re
 7. **The site never mentions AI, Claude, or how pages are produced.** Credibility comes from
    named sources, visible corrections, and the named editor — nothing else. (Franck, 2026-09-14.)
 
-## Routes (33)
+## Routes (39)
 
 `/` · `/planting-calendar/` · `/planting-calendar/zone-3/` … `zone-10/` ·
 `/easiest-vegetables-for-beginners/` · `/raised-beds-vs-containers-vs-in-ground/` ·
 `/starting-seeds-indoors/` · `/glossary/` · `/resources/` · `/about/` · `/contact/` ·
-`/privacy-policy/` · `/terms-of-service/` · `/companion-planting/` + 12 crop pages · `/404.html` · `/llms.txt`
+`/privacy-policy/` · `/terms-of-service/` · `/companion-planting/` + 12 crop pages · 6 `/when-to-plant/<crop>/` pages (no hub) · `/404.html` · `/llms.txt`
 
 Build-time assets (not pages, not in the sitemap as URLs): `/img/planting-calendar/zone-N.png`,
 `zone-N-og.png`, `zone-N.json` for N = 3…10. The PNGs are listed as `<image:image>` entries on

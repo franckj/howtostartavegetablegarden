@@ -1,0 +1,810 @@
+{
+ "meta": {
+  "date": "2026-12-19",
+  "cost_usd": 0,
+  "method": "WebFetch/WebSearch of extension pages, PDFs extracted locally with pdftotext. Every URL below was opened in this run. Dropped: extension.colostate.edu potato pages (404), content.ces.ncsu.edu/strawberries-in-the-home-garden (403), extension.umn.edu/vegetables/growing-garlic-minnesota (404), Penn State York seed planting guide (no potato/garlic/strawberry rows).",
+  "proposed_windows": {
+   "potato": {
+    "method": "plant seed potatoes",
+    "last_frost_weeks": [
+     -4,
+     -1
+    ],
+    "basis": "UNH states -2 to -1; VCE zone 6-8 calendar dates and NC State central NC calendar start ~4 weeks before (our conversion). UNH alone would give [-2,-1]."
+   },
+   "garlic": {
+    "method": "plant cloves in fall",
+    "first_frost_weeks": [
+     -4,
+     2
+    ],
+    "basis": "Northern sources (UMN, Cornell, Wisconsin) say 1-2 weeks AFTER the first killing frost; VCE zones 6-8 and UC Santa Clara put it BEFORE the first frost (our conversion ~-4 to 0). A single window is a compromise; a zone split (zones 3-5: +1 to +2 after; zones 6-10: -4 to 0) fits the sources better."
+   },
+   "strawberry": {
+    "method": "set dormant bare-root plants",
+    "last_frost_weeks": [
+     -4,
+     -1
+    ],
+    "basis": "No source gives weeks vs frost: 'as early as you can work the soil' (OSU), 'no need to wait until after the risk of spring frost' (USU), April-early May in PA (PSU, ~-3 to +3 our conversion vs zone 6 Apr 20). Potted plants: after last frost (UMN). Fall planting Oct-March only in the NC coastal plain (NC State)."
+   }
+  }
+ },
+ "crops": {
+  "potato": {
+   "fields": {
+    "planting_time": [
+     {
+      "value": "1-2 weeks before last frost",
+      "frost_relative": "-2 to -1 weeks (stated by source)",
+      "source_name": "UNH Extension, When to plant your vegetable garden",
+      "url": "https://extension.unh.edu/resource/growing-vegetables-when-plant-your-vegetable-garden-fact-sheet",
+      "quote": "Plant seed potatoes in garden 1-2 weeks before last frost"
+     },
+     {
+      "value": "Zone 6a Apr 1-Jun 1; 6b Mar 20-Jun 1; 7a Mar 10-May 20; 7b Mar 1-May 10; 8a Feb 20-Apr 10; 8b Feb 20-Apr 1; fall not recommended",
+      "frost_relative": "Conversion is ours (not the source's), using the site's zones.json average last/first frost dates: zone 6 Apr 20/Oct 20, zone 7 Apr 5/Nov 1, zone 8 Mar 20/Nov 15, zone 9 Feb 20/Dec 10. Start dates: 6a -3, 6b -4.5, 7a -4, 7b -5, 8a/8b -4 weeks; end dates run +2 to +6 weeks after last frost (late plantings).",
+      "source_name": "Virginia Cooperative Extension 426-331",
+      "url": "https://www.pubs.ext.vt.edu/426/426-331/426-331.html",
+      "quote": "Potatoes | March 10-May 20 | not recommended | March 1-May 10 | not recommended"
+     },
+     {
+      "value": "Mid-February to end of March (central NC; half-month cells)",
+      "frost_relative": "Our conversion vs Charlotte NOAA p50 last frost Mar 30 (cities.json): about -6 to 0 weeks.",
+      "source_name": "NC State Extension, Central North Carolina planting calendar",
+      "url": "https://content.ces.ncsu.edu/central-north-carolina-planting-calendar-for-annual-vegetables-fruits-and-herbs",
+      "quote": "Potatoes, Irish | Tu = 95–120 | 10 | (Tu marks in late Feb, early Mar, late Mar cells)"
+     },
+     {
+      "value": "Early April in the Twin Cities; when soil warms",
+      "frost_relative": "Our conversion vs Minneapolis NOAA p50 last frost Apr 23 (cities.json): about -3 weeks.",
+      "source_name": "University of Minnesota Extension, Growing potatoes",
+      "url": "https://extension.umn.edu/vegetables/growing-potatoes",
+      "quote": "Plant tuber pieces as soon as the soil warms; early April in the Twin Cities area."
+     },
+     {
+      "value": "March 15 to May 1 (Maryland)",
+      "frost_relative": null,
+      "source_name": "University of Maryland Extension, Growing potatoes in a home garden",
+      "url": "https://extension.umd.edu/resource/growing-potatoes-home-garden",
+      "quote": "Plant potatoes from March 15 to May 1, depending on your location."
+     }
+    ],
+    "min_soil_temp_f": {
+     "value": 45,
+     "frost_relative": null,
+     "source_name": "University of Maryland Extension, Growing potatoes in a home garden",
+     "url": "https://extension.umd.edu/resource/growing-potatoes-home-garden",
+     "quote": "The soil temperature should be at least 45 degrees F."
+    },
+    "spacing_in_row_in": [
+     {
+      "value": "10-18",
+      "frost_relative": null,
+      "source_name": "Virginia Cooperative Extension 426-331",
+      "url": "https://www.pubs.ext.vt.edu/426/426-331/426-331.html",
+      "quote": "Potatoes | 10-18 in | 24-42 in | 1 lb | 10-20 lbs"
+     },
+     {
+      "value": "8-12",
+      "frost_relative": null,
+      "source_name": "University of Maryland Extension, Growing potatoes in a home garden",
+      "url": "https://extension.umd.edu/resource/growing-potatoes-home-garden",
+      "quote": "8\" - 12\" in-rows x 24\" - 36\" between row."
+     },
+     {
+      "value": "10-12",
+      "frost_relative": null,
+      "source_name": "University of Minnesota Extension, Growing potatoes",
+      "url": "https://extension.umn.edu/vegetables/growing-potatoes",
+      "quote": "10 to 12 inches apart and about three to five inches deep, in rows 30 to 36 inches apart."
+     },
+     {
+      "value": "10-12",
+      "frost_relative": null,
+      "source_name": "University of Illinois Extension, Potato",
+      "url": "https://extension.illinois.edu/gardening/potato",
+      "quote": "Plant seed pieces 10 to 12 inches apart and cover in a furrow between 1 and 3 inches deep."
+     },
+     {
+      "value": "10-12",
+      "frost_relative": null,
+      "source_name": "NC State Extension Gardener Handbook ch. 16",
+      "url": "https://content.ces.ncsu.edu/extension-gardener-handbook/16-vegetable-gardening",
+      "quote": "Potato | 10–12"
+     }
+    ],
+    "spacing_between_rows_in": [
+     {
+      "value": "24-42",
+      "frost_relative": null,
+      "source_name": "Virginia Cooperative Extension 426-331",
+      "url": "https://www.pubs.ext.vt.edu/426/426-331/426-331.html",
+      "quote": "Potatoes | 10-18 in | 24-42 in | 1 lb | 10-20 lbs"
+     },
+     {
+      "value": "24-36",
+      "frost_relative": null,
+      "source_name": "University of Maryland Extension, Growing potatoes in a home garden",
+      "url": "https://extension.umd.edu/resource/growing-potatoes-home-garden",
+      "quote": "8\" - 12\" in-rows x 24\" - 36\" between row."
+     },
+     {
+      "value": "30-36",
+      "frost_relative": null,
+      "source_name": "University of Minnesota Extension, Growing potatoes",
+      "url": "https://extension.umn.edu/vegetables/growing-potatoes",
+      "quote": "in rows 30 to 36 inches apart."
+     },
+     {
+      "value": "24-36",
+      "frost_relative": null,
+      "source_name": "University of Illinois Extension, Potato",
+      "url": "https://extension.illinois.edu/gardening/potato",
+      "quote": "Space rows 24 to 36 inches apart."
+     }
+    ],
+    "depth_in": [
+     {
+      "value": "3-5",
+      "frost_relative": null,
+      "source_name": "University of Minnesota Extension, Growing potatoes",
+      "url": "https://extension.umn.edu/vegetables/growing-potatoes",
+      "quote": "10 to 12 inches apart and about three to five inches deep"
+     },
+     {
+      "value": "3-5 (later crops 5-6)",
+      "frost_relative": null,
+      "source_name": "University of Maryland Extension, Growing potatoes in a home garden",
+      "url": "https://extension.umd.edu/resource/growing-potatoes-home-garden",
+      "quote": "Plant potatoes in furrows cut side down, 3- to 5-inches deep."
+     },
+     {
+      "value": "1-3",
+      "frost_relative": null,
+      "source_name": "University of Illinois Extension, Potato",
+      "url": "https://extension.illinois.edu/gardening/potato",
+      "quote": "cover in a furrow between 1 and 3 inches deep."
+     }
+    ],
+    "days_to_harvest": [
+     {
+      "value": [
+       90,
+       120
+      ],
+      "frost_relative": null,
+      "source_name": "University of Maryland Extension, Growing potatoes in a home garden",
+      "url": "https://extension.umd.edu/resource/growing-potatoes-home-garden",
+      "quote": "Days to maturity: 90 - 120."
+     },
+     {
+      "value": [
+       95,
+       120
+      ],
+      "frost_relative": null,
+      "source_name": "NC State Extension, Central North Carolina planting calendar",
+      "url": "https://content.ces.ncsu.edu/central-north-carolina-planting-calendar-for-annual-vegetables-fruits-and-herbs",
+      "quote": "Potatoes, Irish | Tu = 95–120 | 10"
+     }
+    ],
+    "new_potatoes": [
+     {
+      "value": "6-8 weeks after planting",
+      "frost_relative": null,
+      "source_name": "University of Maryland Extension, Growing potatoes in a home garden",
+      "url": "https://extension.umd.edu/resource/growing-potatoes-home-garden",
+      "quote": "Small, tender “new” potatoes can be harvested 6 to 8 weeks after planting, usually once the plants have flowered."
+     },
+     {
+      "value": "7-8 weeks after planting",
+      "frost_relative": null,
+      "source_name": "University of Minnesota Extension, Growing potatoes",
+      "url": "https://extension.umn.edu/vegetables/growing-potatoes",
+      "quote": "You can dig new potatoes about seven to eight weeks after planting."
+     }
+    ],
+    "storage_harvest": {
+     "value": "after vines die back",
+     "frost_relative": null,
+     "source_name": "University of Minnesota Extension, Growing potatoes",
+     "url": "https://extension.umn.edu/vegetables/growing-potatoes",
+     "quote": "Harvest mature tubers after the plants have dried or when tubers have reached full size."
+    },
+    "sun": {
+     "value": "full sun, 6 h minimum, 8-10 preferred",
+     "frost_relative": null,
+     "source_name": "University of Maryland Extension, Growing potatoes in a home garden",
+     "url": "https://extension.umd.edu/resource/growing-potatoes-home-garden",
+     "quote": "Full sun requires direct light at least 6 hours/day; prefers 8 - 10 hours/day."
+    },
+    "watch_out": {
+     "value": "Hill soil up the stems so tubers stay covered and don't turn green",
+     "frost_relative": null,
+     "source_name": "University of Minnesota Extension, Growing potatoes",
+     "url": "https://extension.umn.edu/vegetables/growing-potatoes",
+     "quote": "Hilling keeps shallow tubers from exposure to light and turning green."
+    }
+   },
+   "caveats": [
+    {
+     "text": "Rotate away from tomatoes, peppers, eggplant: late blight and shared diseases",
+     "source_name": "University of Minnesota Extension, Growing potatoes",
+     "url": "https://extension.umn.edu/vegetables/growing-potatoes",
+     "quote": "Choose a location in your garden where you have not grown tomatoes, potatoes, peppers, eggplants, or tomatillos"
+    },
+    {
+     "text": "Cold wet soil rots seed pieces; early plantings can be frozen back but usually recover",
+     "source_name": "University of Illinois Extension, Potato",
+     "url": "https://extension.illinois.edu/gardening/potato",
+     "quote": "Planting too early in damp, cold soils makes it more likely that seed pieces rot before they can grow."
+    },
+    {
+     "text": "Tubers stop forming in hot soil, so the South plants early (late winter)",
+     "source_name": "University of Illinois Extension, Potato",
+     "url": "https://extension.illinois.edu/gardening/potato",
+     "quote": "The tubers fail to form when the soil temperature reaches 80°F."
+    },
+    {
+     "text": "Green parts are toxic; cut them out",
+     "source_name": "University of Maryland Extension, Growing potatoes in a home garden",
+     "url": "https://extension.umd.edu/resource/growing-potatoes-home-garden",
+     "quote": "associated with solanine, a bitter, toxic glycoalkaloid"
+    },
+    {
+     "text": "VCE: no fall potato planting in zones 6-8",
+     "source_name": "Virginia Cooperative Extension 426-331",
+     "url": "https://www.pubs.ext.vt.edu/426/426-331/426-331.html",
+     "quote": "Potatoes | Feb 20-April 10 | not recommended | Feb 20-April 1 | not recommended"
+    }
+   ]
+  },
+  "garlic": {
+   "fields": {
+    "planting_time": [
+     {
+      "value": "1-2 weeks after the first killing frost",
+      "frost_relative": "+1 to +2 weeks after first fall frost (stated; note 'killing frost' is usually colder than the 32°F average first-frost date)",
+      "source_name": "University of Minnesota Extension, Growing garlic in home gardens",
+      "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-garlic",
+      "quote": "Plant cloves in the fall, usually one or two weeks after the first killing frost."
+     },
+     {
+      "value": "1-2 weeks after the first killing frost",
+      "frost_relative": "+1 to +2 weeks after first fall frost (stated)",
+      "source_name": "Cornell CALS, Plan on garlic this fall",
+      "url": "https://cals.cornell.edu/school-integrative-plant-science/school-sections/horticulture-section/outreach-and-extension/pandemic-vegetable-gardening/pandemic-vegetable-gardening-2020-archive/plan-garlic-fall",
+      "quote": "About one or two weeks after the first killing frost in the fall, it's time to plant."
+     },
+     {
+      "value": "within a week or two after the first killing frost",
+      "frost_relative": "+1 to +2 weeks (stated)",
+      "source_name": "University of Wisconsin Extension, Garlic",
+      "url": "https://hort.extension.wisc.edu/articles/garlic-allium-sativum/",
+      "quote": "usually within a week or two after the first killing frost."
+     },
+     {
+      "value": "October (north) to November (south) in New Hampshire",
+      "frost_relative": null,
+      "source_name": "UNH Extension, Growing garlic in New Hampshire (PDF)",
+      "url": "https://extension.unh.edu/sites/default/files/migrated_unmanaged_files/Resource006097_Rep8611.pdf",
+      "quote": "The ideal planting time ranges from October (for Northern sites) to November (for more Southern sites)."
+     },
+     {
+      "value": "Zone 6: Sep 1-Oct 1; zone 7: Oct 1-Oct 30; zone 8: Oct 15-Nov 15; spring not recommended",
+      "frost_relative": "Conversion is ours (not the source's), using the site's zones.json average last/first frost dates: zone 6 Apr 20/Oct 20, zone 7 Apr 5/Nov 1, zone 8 Mar 20/Nov 15, zone 9 Feb 20/Dec 10. Zone 6: -7 to -3 weeks; zone 7: -4.5 to 0; zone 8: -4.5 to 0 weeks vs first fall frost.",
+      "source_name": "Virginia Cooperative Extension 426-331",
+      "url": "https://www.pubs.ext.vt.edu/426/426-331/426-331.html",
+      "quote": "Garlic | not recommended | Oct 1-Oct 30 | not recommended | Oct 1-Oct 30"
+     },
+     {
+      "value": "Mid-October to mid-November (Maryland)",
+      "frost_relative": null,
+      "source_name": "University of Maryland Extension, Growing garlic in a home garden",
+      "url": "https://extension.umd.edu/resource/growing-garlic-home-garden",
+      "quote": "Plant individual cloves mid-late October so they have time to grow roots and a few leaves before cold weather sets in."
+     },
+     {
+      "value": "Mid-September to end of November (central NC; half-month cells)",
+      "frost_relative": "Our conversion vs Charlotte NOAA p50 first frost Nov 3: about -7 to +4 weeks.",
+      "source_name": "NC State Extension, Central North Carolina planting calendar",
+      "url": "https://content.ces.ncsu.edu/central-north-carolina-planting-calendar-for-annual-vegetables-fruits-and-herbs",
+      "quote": "Garlic | B = 180-210 | 4–6 | (B marks from late Sep through late Nov cells)"
+     },
+     {
+      "value": "At least two weeks before first frost, mid-Oct to end Nov (Santa Clara Co., CA)",
+      "frost_relative": "Stated: at least -2 weeks; our conversion vs zone 9 Dec 10: about -8 to -1.5 weeks.",
+      "source_name": "UC Master Gardeners of Santa Clara County (UC ANR), Garlic",
+      "url": "https://ucanr.edu/site/uc-master-gardeners-santa-clara-county/garlic",
+      "quote": "Garlic is best planted in late fall, at least two weeks before the first frost (mid-October through the end of November)."
+     }
+    ],
+    "min_soil_temp_f": {
+     "value": null,
+     "frost_relative": null,
+     "source_name": null,
+     "url": null,
+     "quote": "No extension source opened in this run gives a soil temperature for planting garlic."
+    },
+    "spacing_in_row_in": [
+     {
+      "value": "4-6",
+      "frost_relative": null,
+      "source_name": "Cornell CALS, Plan on garlic this fall",
+      "url": "https://cals.cornell.edu/school-integrative-plant-science/school-sections/horticulture-section/outreach-and-extension/pandemic-vegetable-gardening/pandemic-vegetable-gardening-2020-archive/plan-garlic-fall",
+      "quote": "at a spacing of 4 to 6 inches in the row, and 12 to 24 inches between rows."
+     },
+     {
+      "value": "6",
+      "frost_relative": null,
+      "source_name": "UNH Extension, Growing garlic in New Hampshire (PDF)",
+      "url": "https://extension.unh.edu/sites/default/files/migrated_unmanaged_files/Resource006097_Rep8611.pdf",
+      "quote": "there should be at least 6 inches of space between neighbors on all sides."
+     },
+     {
+      "value": "6",
+      "frost_relative": null,
+      "source_name": "University of Wisconsin Extension, Garlic",
+      "url": "https://hort.extension.wisc.edu/articles/garlic-allium-sativum/",
+      "quote": "2-3\" deep and about 6\" apart."
+     },
+     {
+      "value": "3-6",
+      "frost_relative": null,
+      "source_name": "University of Maryland Extension, Growing garlic in a home garden",
+      "url": "https://extension.umd.edu/resource/growing-garlic-home-garden",
+      "quote": "3- to 6-inches apart in the row"
+     },
+     {
+      "value": "4-6",
+      "frost_relative": null,
+      "source_name": "NC State Extension, Central North Carolina planting calendar",
+      "url": "https://content.ces.ncsu.edu/central-north-carolina-planting-calendar-for-annual-vegetables-fruits-and-herbs",
+      "quote": "Garlic | B = 180-210 | 4–6"
+     },
+     {
+      "value": "4-6",
+      "frost_relative": null,
+      "source_name": "UC Master Gardeners of Santa Clara County (UC ANR), Garlic",
+      "url": "https://ucanr.edu/site/uc-master-gardeners-santa-clara-county/garlic",
+      "quote": "Plant cloves 4 to 6 inches apart and 1 to 2 inches deep"
+     }
+    ],
+    "spacing_between_rows_in": [
+     {
+      "value": "12-24",
+      "frost_relative": null,
+      "source_name": "Cornell CALS, Plan on garlic this fall",
+      "url": "https://cals.cornell.edu/school-integrative-plant-science/school-sections/horticulture-section/outreach-and-extension/pandemic-vegetable-gardening/pandemic-vegetable-gardening-2020-archive/plan-garlic-fall",
+      "quote": "12 to 24 inches between rows."
+     },
+     {
+      "value": "double rows 6 in apart, beds 30 in center to center",
+      "frost_relative": null,
+      "source_name": "University of Minnesota Extension, Growing garlic in home gardens",
+      "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-garlic",
+      "quote": "Center the rows on beds, 30 inches apart."
+     }
+    ],
+    "depth_in": [
+     {
+      "value": "2-3",
+      "frost_relative": null,
+      "source_name": "University of Minnesota Extension, Growing garlic in home gardens",
+      "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-garlic",
+      "quote": "with the base of the clove two to three inches from the soil surface."
+     },
+     {
+      "value": "2-3",
+      "frost_relative": null,
+      "source_name": "Cornell CALS, Plan on garlic this fall",
+      "url": "https://cals.cornell.edu/school-integrative-plant-science/school-sections/horticulture-section/outreach-and-extension/pandemic-vegetable-gardening/pandemic-vegetable-gardening-2020-archive/plan-garlic-fall",
+      "quote": "Place each clove about 2 to 3 inches deep, with the tips facing up"
+     },
+     {
+      "value": "2-3",
+      "frost_relative": null,
+      "source_name": "UNH Extension, Growing garlic in New Hampshire (PDF)",
+      "url": "https://extension.unh.edu/sites/default/files/migrated_unmanaged_files/Resource006097_Rep8611.pdf",
+      "quote": "Individual cloves should be planted, pointed-side up, 2 to 3 inches deep."
+     },
+     {
+      "value": "1-2 of soil over the clove",
+      "frost_relative": null,
+      "source_name": "University of Maryland Extension, Growing garlic in a home garden",
+      "url": "https://extension.umd.edu/resource/growing-garlic-home-garden",
+      "quote": "Each clove should be covered with 1 to 2 inches of soil."
+     },
+     {
+      "value": "1-2 (California)",
+      "frost_relative": null,
+      "source_name": "UC Master Gardeners of Santa Clara County (UC ANR), Garlic",
+      "url": "https://ucanr.edu/site/uc-master-gardeners-santa-clara-county/garlic",
+      "quote": "Plant cloves 4 to 6 inches apart and 1 to 2 inches deep"
+     }
+    ],
+    "days_to_harvest": [
+     {
+      "value": [
+       180,
+       210
+      ],
+      "frost_relative": null,
+      "source_name": "NC State Extension, Central North Carolina planting calendar",
+      "url": "https://content.ces.ncsu.edu/central-north-carolina-planting-calendar-for-annual-vegetables-fruits-and-herbs",
+      "quote": "Garlic | B = 180-210 | 4–6"
+     },
+     {
+      "value": [
+       150,
+       200
+      ],
+      "frost_relative": null,
+      "source_name": "Texas A&M AgriLife (Masabni), Garlic crop guide (commercial)",
+      "url": "https://aggie-horticulture.tamu.edu/vegetable/wp-content/uploads/sites/10/2011/10/garlic.pdf",
+      "quote": "Days after planting 150-200"
+     }
+    ],
+    "harvest_timing": [
+     {
+      "value": "late June to late July the following summer",
+      "frost_relative": null,
+      "source_name": "University of Minnesota Extension, Growing garlic in home gardens",
+      "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-garlic",
+      "quote": "Depending on variety and climate zone, harvest garlic between late June and late July."
+     },
+     {
+      "value": "late June to mid-July, when lower third of leaves yellow",
+      "frost_relative": null,
+      "source_name": "UNH Extension, Growing garlic in New Hampshire (PDF)",
+      "url": "https://extension.unh.edu/sites/default/files/migrated_unmanaged_files/Resource006097_Rep8611.pdf",
+      "quote": "ready for harvest when the lower third of the leaves on the plant have turned yellow, usually between late June and mid-July."
+     },
+     {
+      "value": "about half the foliage brown",
+      "frost_relative": null,
+      "source_name": "University of Maryland Extension, Growing garlic in a home garden",
+      "url": "https://extension.umd.edu/resource/growing-garlic-home-garden",
+      "quote": "Gently lift the plants with a garden fork when about ½ of the foliage turns brown."
+     },
+     {
+      "value": "mid-June (California)",
+      "frost_relative": null,
+      "source_name": "UC Master Gardeners of Santa Clara County (UC ANR), Garlic",
+      "url": "https://ucanr.edu/site/uc-master-gardeners-santa-clara-county/garlic",
+      "quote": "After the tops turn brown, around mid-June, dig them up."
+     }
+    ],
+    "sun": [
+     {
+      "value": "full sun",
+      "frost_relative": null,
+      "source_name": "University of Wisconsin Extension, Garlic",
+      "url": "https://hort.extension.wisc.edu/articles/garlic-allium-sativum/",
+      "quote": "Garlic does best in full sun in well-drained soil high in organic matter."
+     },
+     {
+      "value": "full sun, 6 h minimum, 8-10 preferred",
+      "frost_relative": null,
+      "source_name": "University of Maryland Extension, Growing garlic in a home garden",
+      "url": "https://extension.umd.edu/resource/growing-garlic-home-garden",
+      "quote": "Full sun: requires direct light at least 6 hours/day; prefers 8 - 10 hours/day."
+     }
+    ],
+    "watch_out": {
+     "value": "Cold winters: grow hardneck; softneck (supermarket garlic) does poorly there",
+     "frost_relative": null,
+     "source_name": "UNH Extension, Growing garlic in New Hampshire (PDF)",
+     "url": "https://extension.unh.edu/sites/default/files/migrated_unmanaged_files/Resource006097_Rep8611.pdf",
+     "quote": "hardneck varieties are hardier and better able to withstand our cold winters than softneck varieties."
+    }
+   },
+   "caveats": [
+    {
+     "text": "Planting too early lets shoots emerge before winter",
+     "source_name": "UNH Extension, Growing garlic in New Hampshire (PDF)",
+     "url": "https://extension.unh.edu/sites/default/files/migrated_unmanaged_files/Resource006097_Rep8611.pdf",
+     "quote": "allow enough time for the bulbs to start to grow roots but not long enough for the shoots to start to grow before winter."
+    },
+    {
+     "text": "Mulch after the ground freezes (cold zones)",
+     "source_name": "UNH Extension, Growing garlic in New Hampshire (PDF)",
+     "url": "https://extension.unh.edu/sites/default/files/migrated_unmanaged_files/Resource006097_Rep8611.pdf",
+     "quote": "Once the ground is frozen, add mulch to prevent frost-heaving and to control weeds the next spring."
+    },
+    {
+     "text": "Softneck does poorly in Minnesota-type winters",
+     "source_name": "University of Minnesota Extension, Growing garlic in home gardens",
+     "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-garlic",
+     "quote": "This garlic, primarily the softneck variety, does not do well under Minnesota conditions."
+    },
+    {
+     "text": "Garlic needs a cold spell to bulb: a limit in zones 9-10 (commercial Texas guide)",
+     "source_name": "Texas A&M AgriLife (Masabni), Garlic crop guide (commercial)",
+     "url": "https://aggie-horticulture.tamu.edu/vegetable/wp-content/uploads/sites/10/2011/10/garlic.pdf",
+     "quote": "Temperatures below 40°F for 6-8 weeks required for vernalization."
+    },
+    {
+     "text": "Hardneck scapes: cut when they curl, and eat them",
+     "source_name": "University of Minnesota Extension, Growing garlic in home gardens",
+     "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-garlic",
+     "quote": "You can remove scapes just after they start curling and eat them."
+    },
+    {
+     "text": "Missed fall? Very early spring planting can still work, less reliably (NH)",
+     "source_name": "UNH Extension, Growing garlic in New Hampshire (PDF)",
+     "url": "https://extension.unh.edu/sites/default/files/migrated_unmanaged_files/Resource006097_Rep8611.pdf",
+     "quote": "cloves planted in the very early spring (March-April) can develop into mature heads for a mid-summer harvest."
+    }
+   ]
+  },
+  "strawberry": {
+   "fields": {
+    "planting_time": [
+     {
+      "value": "as early as the soil can be worked in spring",
+      "frost_relative": "Our conversion: 'soil can be worked' is ~4-6 weeks before last frost on the site's own pea convention; proposed -4 to -1.",
+      "source_name": "Oregon State Extension EC 1307, Growing strawberries in your home garden",
+      "url": "https://extension.oregonstate.edu/catalog/ec-1307-growing-strawberries-your-home-garden",
+      "quote": "Plant strawberries as early as you can work the soil in spring."
+     },
+     {
+      "value": "early spring; dormant plants need not wait for frost-free",
+      "frost_relative": null,
+      "source_name": "Utah State Extension, How to grow strawberries in your garden",
+      "url": "https://extension.usu.edu/yardandgarden/research/strawberries-in-the-garden",
+      "quote": "Since the plants are dormant, there is no need to wait until after the risk of spring frost has passed."
+     },
+     {
+      "value": "April and early May; not after June 1 (Pennsylvania)",
+      "frost_relative": "Our conversion vs zone 6 Apr 20: about -3 to +3 weeks.",
+      "source_name": "Penn State Extension, Growing strawberries",
+      "url": "https://extension.psu.edu/growing-strawberries",
+      "quote": "in April and early May, as soon as the soil is in good condition."
+     },
+     {
+      "value": "Dormant plants when a trowel goes in easily; potted plants after frost",
+      "frost_relative": "Potted: 0 or later (stated).",
+      "source_name": "University of Minnesota Extension, Growing strawberries in the home garden",
+      "url": "https://extension.umn.edu/fruit/growing-strawberries-home-garden",
+      "quote": "Potted plants should be planted soon after purchase after the risk of frost is past."
+     },
+     {
+      "value": "Day-neutrals: plant early; Durham NH (zone 5b) aims for end of April",
+      "frost_relative": "Our conversion vs zone 5 Apr 30: about 0 weeks.",
+      "source_name": "UNH Extension, Growing day-neutral strawberries in New Hampshire (PDF)",
+      "url": "https://extension.unh.edu/sites/default/files/migrated_unmanaged_files/Resource007790_Rep11405.pdf",
+      "quote": "In Durham NH (zone 5B) we aim to plant by the end of April"
+     },
+     {
+      "value": "NC coastal plain: October to March; NC piedmont and mountains: March or April",
+      "frost_relative": "Fall planting in the South: no frost-relative statement; not converted.",
+      "source_name": "NC State Extension Gardener Handbook ch. 14, Small fruits",
+      "url": "https://content.ces.ncsu.edu/extension-gardener-handbook/14-small-fruits",
+      "quote": "Set plants any time from October to March in the NC coastal plain,"
+     }
+    ],
+    "min_soil_temp_f": {
+     "value": null,
+     "frost_relative": null,
+     "source_name": null,
+     "url": null,
+     "quote": "No extension source opened in this run gives a planting soil temperature for strawberries."
+    },
+    "spacing_in_row_in": [
+     {
+      "value": "18-24 (matted row)",
+      "frost_relative": null,
+      "source_name": "Penn State Extension, Growing strawberries",
+      "url": "https://extension.psu.edu/growing-strawberries",
+      "quote": "18 to 24 inches apart in rows at least 36 inches apart."
+     },
+     {
+      "value": "18-24 (matted row)",
+      "frost_relative": null,
+      "source_name": "University of Minnesota Extension, Growing strawberries in the home garden",
+      "url": "https://extension.umn.edu/fruit/growing-strawberries-home-garden",
+      "quote": "Space plants 18 to 24 inches apart."
+     },
+     {
+      "value": "18-24 (matted row)",
+      "frost_relative": null,
+      "source_name": "Utah State Extension, How to grow strawberries in your garden",
+      "url": "https://extension.usu.edu/yardandgarden/research/strawberries-in-the-garden",
+      "quote": "Plants are placed 18 to 24 inches apart within the row, with rows three to four feet apart."
+     },
+     {
+      "value": "15 (matted row)",
+      "frost_relative": null,
+      "source_name": "Oregon State Extension EC 1307, Growing strawberries in your home garden",
+      "url": "https://extension.oregonstate.edu/catalog/ec-1307-growing-strawberries-your-home-garden",
+      "quote": "Set plants about 15 inches apart in the row."
+     },
+     {
+      "value": "12-24 (matted row)",
+      "frost_relative": null,
+      "source_name": "Colorado State Extension 7.000, Strawberries for the home garden",
+      "url": "https://extension.colostate.edu/topic-areas/yard-garden/strawberries-for-the-home-garden-7-000/",
+      "quote": "Space plants 1-2 feet apart in rows that have 3-4 feet between the plants."
+     },
+     {
+      "value": "18-30 (matted row, NC)",
+      "frost_relative": null,
+      "source_name": "NC State Extension Gardener Handbook ch. 14, Small fruits",
+      "url": "https://content.ces.ncsu.edu/extension-gardener-handbook/14-small-fruits",
+      "quote": "Set plants 1½ feet to 2½ feet apart in the row."
+     },
+     {
+      "value": "12 (day-neutral, staggered double rows)",
+      "frost_relative": null,
+      "source_name": "UNH Extension, Growing day-neutral strawberries in New Hampshire (PDF)",
+      "url": "https://extension.unh.edu/sites/default/files/migrated_unmanaged_files/Resource007790_Rep11405.pdf",
+      "quote": "Plants should be installed in double staggered rows approximately 12” apart"
+     }
+    ],
+    "spacing_between_rows_in": [
+     {
+      "value": "36+",
+      "frost_relative": null,
+      "source_name": "Penn State Extension, Growing strawberries",
+      "url": "https://extension.psu.edu/growing-strawberries",
+      "quote": "18 to 24 inches apart in rows at least 36 inches apart."
+     },
+     {
+      "value": "36-48",
+      "frost_relative": null,
+      "source_name": "University of Minnesota Extension, Growing strawberries in the home garden",
+      "url": "https://extension.umn.edu/fruit/growing-strawberries-home-garden",
+      "quote": "Space rows 3 to 4 feet apart."
+     },
+     {
+      "value": "36-48",
+      "frost_relative": null,
+      "source_name": "Oregon State Extension EC 1307, Growing strawberries in your home garden",
+      "url": "https://extension.oregonstate.edu/catalog/ec-1307-growing-strawberries-your-home-garden",
+      "quote": "3 to 4 feet apart from center to center."
+     },
+     {
+      "value": "36-48",
+      "frost_relative": null,
+      "source_name": "NC State Extension Gardener Handbook ch. 14, Small fruits",
+      "url": "https://content.ces.ncsu.edu/extension-gardener-handbook/14-small-fruits",
+      "quote": "Space the rows 3 feet to 4 feet apart."
+     }
+    ],
+    "depth_in": [
+     {
+      "value": "crown midpoint at soil level",
+      "frost_relative": null,
+      "source_name": "Oregon State Extension EC 1307, Growing strawberries in your home garden",
+      "url": "https://extension.oregonstate.edu/catalog/ec-1307-growing-strawberries-your-home-garden",
+      "quote": "ensure the midpoint of the crown is level with the soil surface."
+     },
+     {
+      "value": "crown midpoint at soil level",
+      "frost_relative": null,
+      "source_name": "NC State Extension Gardener Handbook ch. 14, Small fruits",
+      "url": "https://content.ces.ncsu.edu/extension-gardener-handbook/14-small-fruits",
+      "quote": "is level with the soil."
+     },
+     {
+      "value": "soil level with the crown",
+      "frost_relative": null,
+      "source_name": "Colorado State Extension 7.000, Strawberries for the home garden",
+      "url": "https://extension.colostate.edu/topic-areas/yard-garden/strawberries-for-the-home-garden-7-000/",
+      "quote": "place the plant in the opening so that the soil level is even with the crown."
+     }
+    ],
+    "days_to_harvest": [
+     {
+      "value": "June-bearing: first crop the year after planting",
+      "frost_relative": null,
+      "source_name": "Oregon State Extension EC 1307, Growing strawberries in your home garden",
+      "url": "https://extension.oregonstate.edu/catalog/ec-1307-growing-strawberries-your-home-garden",
+      "quote": "They fruit for the first time the year after planting."
+     },
+     {
+      "value": "Day-neutral: about 10 weeks after planting, same year",
+      "frost_relative": null,
+      "source_name": "UNH Extension, Growing day-neutral strawberries in New Hampshire (PDF)",
+      "url": "https://extension.unh.edu/sites/default/files/migrated_unmanaged_files/Resource007790_Rep11405.pdf",
+      "quote": "day-neutrals produce their first fruit in the year of planting, typically within 10 weeks of planting"
+     },
+     {
+      "value": "about 30 days from bloom",
+      "frost_relative": null,
+      "source_name": "NC State Extension Gardener Handbook ch. 14, Small fruits",
+      "url": "https://content.ces.ncsu.edu/extension-gardener-handbook/14-small-fruits",
+      "quote": "Harvest normally begins 30 days after bloom."
+     },
+     {
+      "value": "June-bearing crop mid-June to early July (MN)",
+      "frost_relative": null,
+      "source_name": "University of Minnesota Extension, Growing strawberries in the home garden",
+      "url": "https://extension.umn.edu/fruit/growing-strawberries-home-garden",
+      "quote": "June-bearing strawberries produce a large, concentrated crop in mid-June to early July."
+     }
+    ],
+    "first_year_flowers": [
+     {
+      "value": "June-bearing: remove all first-year flowers; day-neutral/everbearing: first flush only",
+      "frost_relative": null,
+      "source_name": "Colorado State Extension 7.000, Strawberries for the home garden",
+      "url": "https://extension.colostate.edu/topic-areas/yard-garden/strawberries-for-the-home-garden-7-000/",
+      "quote": "Remove all the flowers of June-bearers the first year and only the first flush of blooms on everbearers and day-neutrals."
+     },
+     {
+      "value": "June-bearing: remove; day-neutral: remove through early July",
+      "frost_relative": null,
+      "source_name": "Penn State Extension, Growing strawberries",
+      "url": "https://extension.psu.edu/growing-strawberries",
+      "quote": "Flower buds and runners on the day-neutrals should be removed only through early July of the first year."
+     },
+     {
+      "value": "June-bearing: no flower pruning needed (disagrees)",
+      "frost_relative": null,
+      "source_name": "Oregon State Extension EC 1307, Growing strawberries in your home garden",
+      "url": "https://extension.oregonstate.edu/catalog/ec-1307-growing-strawberries-your-home-garden",
+      "quote": "June-bearers produce very little fruit in the planting year, and no flower pruning is necessary."
+     }
+    ],
+    "sun": [
+     {
+      "value": "at least 8 hours",
+      "frost_relative": null,
+      "source_name": "Colorado State Extension 7.000, Strawberries for the home garden",
+      "url": "https://extension.colostate.edu/topic-areas/yard-garden/strawberries-for-the-home-garden-7-000/",
+      "quote": "Strawberries require at least eight hours of full sun each day of the growing season"
+     },
+     {
+      "value": "at least 6 hours",
+      "frost_relative": null,
+      "source_name": "University of Minnesota Extension, Growing strawberries in the home garden",
+      "url": "https://extension.umn.edu/fruit/growing-strawberries-home-garden",
+      "quote": "need at least six hours of direct sunlight each day."
+     }
+    ],
+    "watch_out": {
+     "value": "Pinch off first-year flowers on June-bearers",
+     "frost_relative": null,
+     "source_name": "Colorado State Extension 7.000, Strawberries for the home garden",
+     "url": "https://extension.colostate.edu/topic-areas/yard-garden/strawberries-for-the-home-garden-7-000/",
+     "quote": "Remove all the flowers of June-bearers the first year"
+    }
+   },
+   "caveats": [
+    {
+     "text": "Don't bury the crown: it rots",
+     "source_name": "Oregon State Extension EC 1307, Growing strawberries in your home garden",
+     "url": "https://extension.oregonstate.edu/catalog/ec-1307-growing-strawberries-your-home-garden",
+     "quote": "If you set plants too low, the growing tip at the top of the crown may be smothered and rot."
+    },
+    {
+     "text": "Open flowers die at 30°F: cover blooming plants on frosty nights",
+     "source_name": "Oregon State Extension EC 1307, Growing strawberries in your home garden",
+     "url": "https://extension.oregonstate.edu/catalog/ec-1307-growing-strawberries-your-home-garden",
+     "quote": "Frost will injure open strawberry flowers at 30°F; closed flowers may be damaged at 28°F."
+    },
+    {
+     "text": "South: annual hill system planted in fall, picked next spring",
+     "source_name": "NC State Extension Gardener Handbook ch. 14, Small fruits",
+     "url": "https://content.ces.ncsu.edu/extension-gardener-handbook/14-small-fruits",
+     "quote": "In this system, plants are set in the ground in the fall and harvested in the following spring."
+    },
+    {
+     "text": "Renovate June-bearing matted rows right after harvest; not day-neutrals",
+     "source_name": "Penn State Extension, Growing strawberries",
+     "url": "https://extension.psu.edu/growing-strawberries",
+     "quote": "The renovation process should begin immediately after the harvest is completed."
+    },
+    {
+     "text": "Late planting cuts yield (day-neutrals)",
+     "source_name": "UNH Extension, Growing day-neutral strawberries in New Hampshire (PDF)",
+     "url": "https://extension.unh.edu/sites/default/files/migrated_unmanaged_files/Resource007790_Rep11405.pdf",
+     "quote": "Studies show that delaying planting by even a few weeks can significantly reduce annual yields."
+    }
+   ]
+  }
+ }
+}

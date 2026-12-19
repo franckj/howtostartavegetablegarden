@@ -1,0 +1,1086 @@
+{
+ "date": "2026-12-19",
+ "file_checked": "research/when-to-plant-extra-crops-2026-12-19-pass1.json",
+ "method": "Every URL fetched with curl (PDFs via pdftotext), quotes searched in the extracted text, table rows parsed from HTML; conversions recomputed from src/data/zones.json and src/data/cities.json. n = entry order in the pass1 file (entries 39 and 74 have no URL).",
+ "counts": {
+  "yes": 91,
+  "partly": 10
+ },
+ "checks": [
+  {
+   "n": 1,
+   "crop": "potato",
+   "field": "fields/planting_time/0",
+   "url": "https://extension.unh.edu/resource/growing-vegetables-when-plant-your-vegetable-garden-fact-sheet",
+   "verdict": "yes",
+   "note": "Page row: 'Potato / Plant seed potatoes in garden 1-2 weeks before last frost'. Same page anchors last frost on New Hampshire: 'For central NH, Memorial Day is a conservative estimate for the last frost date.'",
+   "corrected_value": null
+  },
+  {
+   "n": 2,
+   "crop": "potato",
+   "field": "fields/planting_time/1",
+   "url": "https://www.pubs.ext.vt.edu/426/426-331/426-331.html",
+   "verdict": "partly",
+   "note": "Dates match VCE Tables 2-4 exactly (6a Apr 1-Jun 1, 6b Mar 20-Jun 1, 7a Mar 10-May 20, 7b Mar 1-May 10, 8a Feb 20-Apr 10, 8b Feb 20-Apr 1, fall 'not recommended'). Arithmetic vs site zones.json is right: starts 6a -2.7, 6b -4.4, 7a -3.7, 7b -5.0, 8a/8b -4.0 wk; ends +6.0, +6.0, +6.4, +5.0, +3.0, +1.7 wk (pass1 said ends +2 to +6; 8b is +1.7). Fairness: VCE publishes its own Table 1 'average (50% chance) last spring frost' per subzone (6a May 5-15, 6b Apr 25-May 5, 7a Apr 15-25, 7b Apr 5-15, 8a Apr 1-15, 8b Mar 15-Apr 1). Against VCE's own midpoints the starts are -5.6, -5.9, -5.9, -5.7, -6.7, -4.4 wk and ends +3.1, +4.6, +4.3, +4.3, +0.3, +1.3 wk.",
+   "corrected_value": "frost_relative vs VCE's own Table 1 frost dates: start -4.4 to -6.7 weeks, end +0.3 to +4.6 weeks after last frost; vs site zones.json: start -2.7 to -5.0, end +1.7 to +6.4"
+  },
+  {
+   "n": 3,
+   "crop": "potato",
+   "field": "fields/planting_time/2",
+   "url": "https://content.ces.ncsu.edu/central-north-carolina-planting-calendar-for-annual-vegetables-fruits-and-herbs",
+   "verdict": "yes",
+   "note": "Row parsed from HTML: 24 half-month cells, 'Tu' in cells Feb 15, Mar 1, Mar 15 = Feb 15-Mar 31 (pass1's cell labels 'late Feb, early Mar, late Mar' are the Feb 15/Mar 1/Mar 15 half-month cells). Vs Charlotte p50 Mar 30: -6.1 to 0.0 wk, arithmetic right. Charlotte is a fair Piedmont reference. The statewide NC Extension Gardener Handbook Table 16-4 (ch.16) has Eastern and Piedmont Feb 15-Mar 31, Western Mar 15-Apr 15.",
+   "corrected_value": null
+  },
+  {
+   "n": 4,
+   "crop": "potato",
+   "field": "fields/planting_time/3",
+   "url": "https://extension.umn.edu/vegetables/growing-potatoes",
+   "verdict": "yes",
+   "note": "Page: 'Plant tuber pieces as soon as the soil warms; early April in the Twin Cities area. Gardeners in southern Minnesota may plant earlier, while locations further north may not have warmer soil until May.' Early April (Apr 1-10) vs Minneapolis p50 Apr 23 = -3.1 to -1.9 wk; '-3' is fair.",
+   "corrected_value": null
+  },
+  {
+   "n": 5,
+   "crop": "potato",
+   "field": "fields/planting_time/4",
+   "url": "https://extension.umd.edu/resource/growing-potatoes-home-garden",
+   "verdict": "yes",
+   "note": "Page also: 'will resist light frost' and 'Seed potatoes of early-maturing varieties can also be planted through June 1 for an extended harvest.'",
+   "corrected_value": null
+  },
+  {
+   "n": 6,
+   "crop": "potato",
+   "field": "fields/min_soil_temp_f",
+   "url": "https://extension.umd.edu/resource/growing-potatoes-home-garden",
+   "verdict": "yes",
+   "note": "Quote found on the page as written.",
+   "corrected_value": null
+  },
+  {
+   "n": 7,
+   "crop": "potato",
+   "field": "fields/spacing_in_row_in/0",
+   "url": "https://www.pubs.ext.vt.edu/426/426-331/426-331.html",
+   "verdict": "yes",
+   "note": "Quote found on the page as written.",
+   "corrected_value": null
+  },
+  {
+   "n": 8,
+   "crop": "potato",
+   "field": "fields/spacing_in_row_in/1",
+   "url": "https://extension.umd.edu/resource/growing-potatoes-home-garden",
+   "verdict": "yes",
+   "note": "Quote found on the page as written.",
+   "corrected_value": null
+  },
+  {
+   "n": 9,
+   "crop": "potato",
+   "field": "fields/spacing_in_row_in/2",
+   "url": "https://extension.umn.edu/vegetables/growing-potatoes",
+   "verdict": "yes",
+   "note": "Quote found on the page as written.",
+   "corrected_value": null
+  },
+  {
+   "n": 10,
+   "crop": "potato",
+   "field": "fields/spacing_in_row_in/3",
+   "url": "https://extension.illinois.edu/gardening/potato",
+   "verdict": "yes",
+   "note": "Quote found on the page as written.",
+   "corrected_value": null
+  },
+  {
+   "n": 11,
+   "crop": "potato",
+   "field": "fields/spacing_in_row_in/4",
+   "url": "https://content.ces.ncsu.edu/extension-gardener-handbook/16-vegetable-gardening",
+   "verdict": "partly",
+   "note": "The 10-12 row is in Table 16-1 'Intensive vegetable planting guide', 'Distance (inches) Between Plants' for intensive beds, not in-row spacing in a row garden.",
+   "corrected_value": "10-12 in between plants in intensive beds (not row in-row spacing)"
+  },
+  {
+   "n": 12,
+   "crop": "potato",
+   "field": "fields/spacing_between_rows_in/0",
+   "url": "https://www.pubs.ext.vt.edu/426/426-331/426-331.html",
+   "verdict": "yes",
+   "note": "Quote found on the page as written.",
+   "corrected_value": null
+  },
+  {
+   "n": 13,
+   "crop": "potato",
+   "field": "fields/spacing_between_rows_in/1",
+   "url": "https://extension.umd.edu/resource/growing-potatoes-home-garden",
+   "verdict": "yes",
+   "note": "Quote found on the page as written.",
+   "corrected_value": null
+  },
+  {
+   "n": 14,
+   "crop": "potato",
+   "field": "fields/spacing_between_rows_in/2",
+   "url": "https://extension.umn.edu/vegetables/growing-potatoes",
+   "verdict": "yes",
+   "note": "Quote found on the page as written.",
+   "corrected_value": null
+  },
+  {
+   "n": 15,
+   "crop": "potato",
+   "field": "fields/spacing_between_rows_in/3",
+   "url": "https://extension.illinois.edu/gardening/potato",
+   "verdict": "yes",
+   "note": "Quote found on the page as written.",
+   "corrected_value": null
+  },
+  {
+   "n": 16,
+   "crop": "potato",
+   "field": "fields/depth_in/0",
+   "url": "https://extension.umn.edu/vegetables/growing-potatoes",
+   "verdict": "yes",
+   "note": "Quote found on the page as written.",
+   "corrected_value": null
+  },
+  {
+   "n": 17,
+   "crop": "potato",
+   "field": "fields/depth_in/1",
+   "url": "https://extension.umd.edu/resource/growing-potatoes-home-garden",
+   "verdict": "yes",
+   "note": "Page: 'Later crops should be planted 5- to 6-inches deep' and 'Late crops should be planted 5- to 6-inches deep.'",
+   "corrected_value": null
+  },
+  {
+   "n": 18,
+   "crop": "potato",
+   "field": "fields/depth_in/2",
+   "url": "https://extension.illinois.edu/gardening/potato",
+   "verdict": "yes",
+   "note": "Quote found on the page as written.",
+   "corrected_value": null
+  },
+  {
+   "n": 19,
+   "crop": "potato",
+   "field": "fields/days_to_harvest/0",
+   "url": "https://extension.umd.edu/resource/growing-potatoes-home-garden",
+   "verdict": "yes",
+   "note": "Quote found on the page as written.",
+   "corrected_value": null
+  },
+  {
+   "n": 20,
+   "crop": "potato",
+   "field": "fields/days_to_harvest/1",
+   "url": "https://content.ces.ncsu.edu/central-north-carolina-planting-calendar-for-annual-vegetables-fruits-and-herbs",
+   "verdict": "yes",
+   "note": "Quote found on the page as written.",
+   "corrected_value": null
+  },
+  {
+   "n": 21,
+   "crop": "potato",
+   "field": "fields/new_potatoes/0",
+   "url": "https://extension.umd.edu/resource/growing-potatoes-home-garden",
+   "verdict": "yes",
+   "note": "Quote found on the page as written.",
+   "corrected_value": null
+  },
+  {
+   "n": 22,
+   "crop": "potato",
+   "field": "fields/new_potatoes/1",
+   "url": "https://extension.umn.edu/vegetables/growing-potatoes",
+   "verdict": "yes",
+   "note": "Quote found on the page as written.",
+   "corrected_value": null
+  },
+  {
+   "n": 23,
+   "crop": "potato",
+   "field": "fields/storage_harvest",
+   "url": "https://extension.umn.edu/vegetables/growing-potatoes",
+   "verdict": "yes",
+   "note": "Quote found on the page as written.",
+   "corrected_value": null
+  },
+  {
+   "n": 24,
+   "crop": "potato",
+   "field": "fields/sun",
+   "url": "https://extension.umd.edu/resource/growing-potatoes-home-garden",
+   "verdict": "yes",
+   "note": "Quote found on the page as written.",
+   "corrected_value": null
+  },
+  {
+   "n": 25,
+   "crop": "potato",
+   "field": "fields/watch_out",
+   "url": "https://extension.umn.edu/vegetables/growing-potatoes",
+   "verdict": "yes",
+   "note": "Quote found on the page as written.",
+   "corrected_value": null
+  },
+  {
+   "n": 26,
+   "crop": "potato",
+   "field": "caveats/0",
+   "url": "https://extension.umn.edu/vegetables/growing-potatoes",
+   "verdict": "yes",
+   "note": "Quote found on the page as written.",
+   "corrected_value": null
+  },
+  {
+   "n": 27,
+   "crop": "potato",
+   "field": "caveats/1",
+   "url": "https://extension.illinois.edu/gardening/potato",
+   "verdict": "yes",
+   "note": "Quote found on the page as written.",
+   "corrected_value": null
+  },
+  {
+   "n": 28,
+   "crop": "potato",
+   "field": "caveats/2",
+   "url": "https://extension.illinois.edu/gardening/potato",
+   "verdict": "partly",
+   "note": "Quote is on the page, but 'so the South plants early (late winter)' is not; the page says potatoes 'prefer the northern tier of states for maximal yield and quality'.",
+   "corrected_value": "Tubers fail to form when soil reaches 80°F (drop the 'so the South plants early' clause or source it elsewhere)"
+  },
+  {
+   "n": 29,
+   "crop": "potato",
+   "field": "caveats/3",
+   "url": "https://extension.umd.edu/resource/growing-potatoes-home-garden",
+   "verdict": "yes",
+   "note": "Quote found on the page as written.",
+   "corrected_value": null
+  },
+  {
+   "n": 30,
+   "crop": "potato",
+   "field": "caveats/4",
+   "url": "https://www.pubs.ext.vt.edu/426/426-331/426-331.html",
+   "verdict": "yes",
+   "note": "Quote is the zone 8 row; zone 6 and 7 tables also say 'not recommended' for fall potatoes, so the caveat holds for 6-8.",
+   "corrected_value": null
+  },
+  {
+   "n": 31,
+   "crop": "garlic",
+   "field": "fields/planting_time/0",
+   "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-garlic",
+   "verdict": "yes",
+   "note": "Page: 'Plant cloves in the fall, usually one or two weeks after the first killing frost.' 'Killing frost' is not defined on the page. Also: 'Roots and shoots will emerge from the cloves by the first hard freeze'.",
+   "corrected_value": null
+  },
+  {
+   "n": 32,
+   "crop": "garlic",
+   "field": "fields/planting_time/1",
+   "url": "https://cals.cornell.edu/school-integrative-plant-science/school-sections/horticulture-section/outreach-and-extension/pandemic-vegetable-gardening/pandemic-vegetable-gardening-2020-archive/plan-garlic-fall",
+   "verdict": "yes",
+   "note": "Page also: 'garlic will be the last thing you plant in your vegetable garden, usually after the first hard frost in early to mid-October.' (Cornell, New York.)",
+   "corrected_value": null
+  },
+  {
+   "n": 33,
+   "crop": "garlic",
+   "field": "fields/planting_time/2",
+   "url": "https://hort.extension.wisc.edu/articles/garlic-allium-sativum/",
+   "verdict": "yes",
+   "note": "Page: 'In Wisconsin, garlic should be planted in later summer or fall, usually within a week or two after the first killing frost.'",
+   "corrected_value": null
+  },
+  {
+   "n": 34,
+   "crop": "garlic",
+   "field": "fields/planting_time/3",
+   "url": "https://extension.unh.edu/sites/default/files/migrated_unmanaged_files/Resource006097_Rep8611.pdf",
+   "verdict": "yes",
+   "note": "Page: 'In Northern New England, garlic is most successfully planted in the fall. The ideal planting time ranges from October (for Northern sites) to November (for more Southern sites).'",
+   "corrected_value": null
+  },
+  {
+   "n": 35,
+   "crop": "garlic",
+   "field": "fields/planting_time/4",
+   "url": "https://www.pubs.ext.vt.edu/426/426-331/426-331.html",
+   "verdict": "partly",
+   "note": "Dates match VCE (zone 6a/6b Sept 1-Oct 1, 7a/7b Oct 1-Oct 30, 8a/8b Oct 15-Nov 15, spring 'not recommended'). Arithmetic vs site zones.json is right: 6 -7.0 to -2.7, 7 -4.4 to -0.3, 8 -4.4 to 0.0 wk. Against VCE's own Table 1 first-frost ranges (6a/6b Oct 5-15, 7a Oct 15-25, 7b Oct 25-Nov 5, 8a Nov 1-15, 8b Nov 15-25, midpoints) the windows are 6: -5.6 to -1.3, 7a: -2.7 to +1.4, 7b: -4.3 to -0.1, 8a: -3.4 to +1.0, 8b: -5.1 to -0.7 wk.",
+   "corrected_value": "frost_relative vs VCE's own frost table: about -5.6 to +1.4 weeks around the average first fall frost (mostly before it)"
+  },
+  {
+   "n": 36,
+   "crop": "garlic",
+   "field": "fields/planting_time/5",
+   "url": "https://extension.umd.edu/resource/growing-garlic-home-garden",
+   "verdict": "partly",
+   "note": "Page says only 'Plant individual cloves mid-late October'; November does not appear on the page. Page also gives 'Days to maturity: 250 - 270 days (fall-planted)' and 'Dig a 5-inch deep furrow'.",
+   "corrected_value": "Mid- to late October (Maryland)"
+  },
+  {
+   "n": 37,
+   "crop": "garlic",
+   "field": "fields/planting_time/6",
+   "url": "https://content.ces.ncsu.edu/central-north-carolina-planting-calendar-for-annual-vegetables-fruits-and-herbs",
+   "verdict": "yes",
+   "note": "Row parsed from HTML: 'B' in half-month cells Sep 15, Oct 1, Oct 15, Nov 1, Nov 15 = Sep 15-Nov 30. Vs Charlotte p50 first frost Nov 3: -7.0 to +3.9 wk, arithmetic right. Statewide Handbook Table 16-4: Eastern and Piedmont Sep 15-Nov 30, Western Sep 1-Nov 15.",
+   "corrected_value": null
+  },
+  {
+   "n": 38,
+   "crop": "garlic",
+   "field": "fields/planting_time/7",
+   "url": "https://ucanr.edu/site/uc-master-gardeners-santa-clara-county/garlic",
+   "verdict": "partly",
+   "note": "Quote on page. Conversion uses zone 9 Dec 10, but cities.json puts San Jose (Santa Clara County) in zone 10a, NOAA p50 first frost Dec 22, and it freezes in only 76% of years. Mid-Oct to Nov 30 vs Dec 22 = -9.7 to -3.1 wk (vs zone 10 Dec 25: -10.1 to -3.6). The source's own statement '-2 weeks or earlier' stands.",
+   "corrected_value": "frost_relative: stated 'at least 2 weeks before first frost'; our conversion vs San Jose NOAA Dec 22: about -10 to -3 weeks"
+  },
+  {
+   "n": 40,
+   "crop": "garlic",
+   "field": "fields/spacing_in_row_in/0",
+   "url": "https://cals.cornell.edu/school-integrative-plant-science/school-sections/horticulture-section/outreach-and-extension/pandemic-vegetable-gardening/pandemic-vegetable-gardening-2020-archive/plan-garlic-fall",
+   "verdict": "yes",
+   "note": "Quote found on the page as written.",
+   "corrected_value": null
+  },
+  {
+   "n": 41,
+   "crop": "garlic",
+   "field": "fields/spacing_in_row_in/1",
+   "url": "https://extension.unh.edu/sites/default/files/migrated_unmanaged_files/Resource006097_Rep8611.pdf",
+   "verdict": "yes",
+   "note": "Quote found on the page as written.",
+   "corrected_value": null
+  },
+  {
+   "n": 42,
+   "crop": "garlic",
+   "field": "fields/spacing_in_row_in/2",
+   "url": "https://hort.extension.wisc.edu/articles/garlic-allium-sativum/",
+   "verdict": "yes",
+   "note": "Quote found on the page as written.",
+   "corrected_value": null
+  },
+  {
+   "n": 43,
+   "crop": "garlic",
+   "field": "fields/spacing_in_row_in/3",
+   "url": "https://extension.umd.edu/resource/growing-garlic-home-garden",
+   "verdict": "yes",
+   "note": "Quote found on the page as written.",
+   "corrected_value": null
+  },
+  {
+   "n": 44,
+   "crop": "garlic",
+   "field": "fields/spacing_in_row_in/4",
+   "url": "https://content.ces.ncsu.edu/central-north-carolina-planting-calendar-for-annual-vegetables-fruits-and-herbs",
+   "verdict": "yes",
+   "note": "Column is 'Distance Between Plants (inches)'.",
+   "corrected_value": null
+  },
+  {
+   "n": 45,
+   "crop": "garlic",
+   "field": "fields/spacing_in_row_in/5",
+   "url": "https://ucanr.edu/site/uc-master-gardeners-santa-clara-county/garlic",
+   "verdict": "yes",
+   "note": "Quote found on the page as written.",
+   "corrected_value": null
+  },
+  {
+   "n": 46,
+   "crop": "garlic",
+   "field": "fields/spacing_between_rows_in/0",
+   "url": "https://cals.cornell.edu/school-integrative-plant-science/school-sections/horticulture-section/outreach-and-extension/pandemic-vegetable-gardening/pandemic-vegetable-gardening-2020-archive/plan-garlic-fall",
+   "verdict": "yes",
+   "note": "Quote found on the page as written.",
+   "corrected_value": null
+  },
+  {
+   "n": 47,
+   "crop": "garlic",
+   "field": "fields/spacing_between_rows_in/1",
+   "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-garlic",
+   "verdict": "partly",
+   "note": "Page: 'Plant cloves in double rows, six inches apart. Center the rows on beds, 30 inches apart.' 'six inches apart' can be read as clove spacing, not distance between the two rows; 30 in bed centers is right.",
+   "corrected_value": "Double rows on beds 30 in apart (center to center); 'six inches apart' is ambiguous (cloves or rows)"
+  },
+  {
+   "n": 48,
+   "crop": "garlic",
+   "field": "fields/depth_in/0",
+   "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-garlic",
+   "verdict": "yes",
+   "note": "Quote found on the page as written.",
+   "corrected_value": null
+  },
+  {
+   "n": 49,
+   "crop": "garlic",
+   "field": "fields/depth_in/1",
+   "url": "https://cals.cornell.edu/school-integrative-plant-science/school-sections/horticulture-section/outreach-and-extension/pandemic-vegetable-gardening/pandemic-vegetable-gardening-2020-archive/plan-garlic-fall",
+   "verdict": "yes",
+   "note": "Quote found on the page as written.",
+   "corrected_value": null
+  },
+  {
+   "n": 50,
+   "crop": "garlic",
+   "field": "fields/depth_in/2",
+   "url": "https://extension.unh.edu/sites/default/files/migrated_unmanaged_files/Resource006097_Rep8611.pdf",
+   "verdict": "yes",
+   "note": "Quote found on the page as written.",
+   "corrected_value": null
+  },
+  {
+   "n": 51,
+   "crop": "garlic",
+   "field": "fields/depth_in/3",
+   "url": "https://extension.umd.edu/resource/growing-garlic-home-garden",
+   "verdict": "yes",
+   "note": "Page also: 'Dig a 5-inch deep furrow.'",
+   "corrected_value": null
+  },
+  {
+   "n": 52,
+   "crop": "garlic",
+   "field": "fields/depth_in/4",
+   "url": "https://ucanr.edu/site/uc-master-gardeners-santa-clara-county/garlic",
+   "verdict": "yes",
+   "note": "Quote found on the page as written.",
+   "corrected_value": null
+  },
+  {
+   "n": 53,
+   "crop": "garlic",
+   "field": "fields/days_to_harvest/0",
+   "url": "https://content.ces.ncsu.edu/central-north-carolina-planting-calendar-for-annual-vegetables-fruits-and-herbs",
+   "verdict": "yes",
+   "note": "Note UMD garlic page gives 'Days to maturity: 250 - 270 days (fall-planted)', which counts from fall planting; NC's 180-210 is from its own calendar.",
+   "corrected_value": null
+  },
+  {
+   "n": 54,
+   "crop": "garlic",
+   "field": "fields/days_to_harvest/1",
+   "url": "https://aggie-horticulture.tamu.edu/vegetable/wp-content/uploads/sites/10/2011/10/garlic.pdf",
+   "verdict": "yes",
+   "note": "Commercial Texas crop guide (Masabni, Texas AgriLife), 'Harvest / Days after planting 150-200'.",
+   "corrected_value": null
+  },
+  {
+   "n": 55,
+   "crop": "garlic",
+   "field": "fields/harvest_timing/0",
+   "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-garlic",
+   "verdict": "yes",
+   "note": "Quote found on the page as written.",
+   "corrected_value": null
+  },
+  {
+   "n": 56,
+   "crop": "garlic",
+   "field": "fields/harvest_timing/1",
+   "url": "https://extension.unh.edu/sites/default/files/migrated_unmanaged_files/Resource006097_Rep8611.pdf",
+   "verdict": "yes",
+   "note": "Quote found on the page as written.",
+   "corrected_value": null
+  },
+  {
+   "n": 57,
+   "crop": "garlic",
+   "field": "fields/harvest_timing/2",
+   "url": "https://extension.umd.edu/resource/growing-garlic-home-garden",
+   "verdict": "yes",
+   "note": "Quote found on the page as written.",
+   "corrected_value": null
+  },
+  {
+   "n": 58,
+   "crop": "garlic",
+   "field": "fields/harvest_timing/3",
+   "url": "https://ucanr.edu/site/uc-master-gardeners-santa-clara-county/garlic",
+   "verdict": "yes",
+   "note": "Quote found on the page as written.",
+   "corrected_value": null
+  },
+  {
+   "n": 59,
+   "crop": "garlic",
+   "field": "fields/sun/0",
+   "url": "https://hort.extension.wisc.edu/articles/garlic-allium-sativum/",
+   "verdict": "yes",
+   "note": "Quote found on the page as written.",
+   "corrected_value": null
+  },
+  {
+   "n": 60,
+   "crop": "garlic",
+   "field": "fields/sun/1",
+   "url": "https://extension.umd.edu/resource/growing-garlic-home-garden",
+   "verdict": "yes",
+   "note": "Quote found on the page as written.",
+   "corrected_value": null
+  },
+  {
+   "n": 61,
+   "crop": "garlic",
+   "field": "fields/watch_out",
+   "url": "https://extension.unh.edu/sites/default/files/migrated_unmanaged_files/Resource006097_Rep8611.pdf",
+   "verdict": "partly",
+   "note": "Page: 'hardneck varieties are hardier and better able to withstand our cold winters than softneck varieties' and supermarket softneck cultivars 'are not necessarily well adapted to our climate'. It does not say softneck 'does poorly'.",
+   "corrected_value": "Cold winters: hardneck is hardier; supermarket softneck is not necessarily adapted to cold climates (NH)"
+  },
+  {
+   "n": 62,
+   "crop": "garlic",
+   "field": "caveats/0",
+   "url": "https://extension.unh.edu/sites/default/files/migrated_unmanaged_files/Resource006097_Rep8611.pdf",
+   "verdict": "yes",
+   "note": "Quote found on the page as written.",
+   "corrected_value": null
+  },
+  {
+   "n": 63,
+   "crop": "garlic",
+   "field": "caveats/1",
+   "url": "https://extension.unh.edu/sites/default/files/migrated_unmanaged_files/Resource006097_Rep8611.pdf",
+   "verdict": "yes",
+   "note": "Quote found on the page as written.",
+   "corrected_value": null
+  },
+  {
+   "n": 64,
+   "crop": "garlic",
+   "field": "caveats/2",
+   "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-garlic",
+   "verdict": "partly",
+   "note": "Page sentence is about grocery-store garlic: 'Avoid planting cloves from garlic purchased at the grocery store. This garlic, primarily the softneck variety, does not do well under Minnesota conditions.' Not about winters as such.",
+   "corrected_value": "Grocery-store garlic (mostly softneck) does not do well under Minnesota conditions"
+  },
+  {
+   "n": 65,
+   "crop": "garlic",
+   "field": "caveats/3",
+   "url": "https://aggie-horticulture.tamu.edu/vegetable/wp-content/uploads/sites/10/2011/10/garlic.pdf",
+   "verdict": "yes",
+   "note": "Line: 'Temperatures below 40°F for 6-8 weeks required for vernalization.' Commercial Texas guide.",
+   "corrected_value": null
+  },
+  {
+   "n": 66,
+   "crop": "garlic",
+   "field": "caveats/4",
+   "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-garlic",
+   "verdict": "yes",
+   "note": "Quote found on the page as written.",
+   "corrected_value": null
+  },
+  {
+   "n": 67,
+   "crop": "garlic",
+   "field": "caveats/5",
+   "url": "https://extension.unh.edu/sites/default/files/migrated_unmanaged_files/Resource006097_Rep8611.pdf",
+   "verdict": "yes",
+   "note": "Quote found on the page as written.",
+   "corrected_value": null
+  },
+  {
+   "n": 68,
+   "crop": "strawberry",
+   "field": "fields/planting_time/0",
+   "url": "https://extension.oregonstate.edu/catalog/ec-1307-growing-strawberries-your-home-garden",
+   "verdict": "partly",
+   "note": "Quote on page, no frost link in the source. The conversion is the researcher's: by the site's own pea convention (crops.json peas direct sow -6 to -4 wk) 'soil can be worked' would be -6 to -4, not the proposed -4 to -1. The proposed -4 to -1 is not a reading of this source.",
+   "corrected_value": "frost_relative: none stated by source; site's pea convention would give -6 to -4 weeks"
+  },
+  {
+   "n": 69,
+   "crop": "strawberry",
+   "field": "fields/planting_time/1",
+   "url": "https://extension.usu.edu/yardandgarden/research/strawberries-in-the-garden",
+   "verdict": "yes",
+   "note": "Page: 'Bare root dormant plants are transplanted in early spring. Since the plants are dormant, there is no need to wait until after the risk of spring frost has passed.' (Utah; matted-row/June-bearer section).",
+   "corrected_value": null
+  },
+  {
+   "n": 70,
+   "crop": "strawberry",
+   "field": "fields/planting_time/2",
+   "url": "https://extension.psu.edu/growing-strawberries",
+   "verdict": "yes",
+   "note": "Page: 'Strawberries should be planted in April and early May, as soon as the soil is in good condition--well worked, without excess moisture. Planting after June 1 is not recommended'. Conversion: Apr 1-May 10 vs zone 6 Apr 20 = -2.7 to +2.9 wk; vs Pittsburgh p50 Apr 23 = -3.1 to +2.4. Right.",
+   "corrected_value": null
+  },
+  {
+   "n": 71,
+   "crop": "strawberry",
+   "field": "fields/planting_time/3",
+   "url": "https://extension.umn.edu/fruit/growing-strawberries-home-garden",
+   "verdict": "yes",
+   "note": "Page: 'Plant dormant strawberry transplants in spring when the soil is warm enough to easily get a trowel into. Potted plants should be planted soon after purchase after the risk of frost is past.' Calendar table: dormant transplants 'April, May'; potted 'May, June'.",
+   "corrected_value": null
+  },
+  {
+   "n": 72,
+   "crop": "strawberry",
+   "field": "fields/planting_time/4",
+   "url": "https://extension.unh.edu/sites/default/files/migrated_unmanaged_files/Resource007790_Rep11405.pdf",
+   "verdict": "yes",
+   "note": "Page: 'Plant early. Studies show that delaying planting by even a few weeks can significantly reduce annual yields. In Durham NH (zone 5B) we aim to plant by the end of April'. Arithmetic vs zone 5 Apr 30 = 0 wk. Caution on fairness: this is one farm site's target, and UNH's vegetable page puts central NH last frost at Memorial Day (conservative).",
+   "corrected_value": null
+  },
+  {
+   "n": 73,
+   "crop": "strawberry",
+   "field": "fields/planting_time/5",
+   "url": "https://content.ces.ncsu.edu/extension-gardener-handbook/14-small-fruits",
+   "verdict": "yes",
+   "note": "Page also: 'In the spring, the temperature should be 40 to 50°F; a spring frost generally does not harm the vegetative growth of new strawberry plants.'",
+   "corrected_value": null
+  },
+  {
+   "n": 75,
+   "crop": "strawberry",
+   "field": "fields/spacing_in_row_in/0",
+   "url": "https://extension.psu.edu/growing-strawberries",
+   "verdict": "yes",
+   "note": "Page: 'Plant June-bearing strawberries 18 to 24 inches apart in rows at least 36 inches apart'.",
+   "corrected_value": null
+  },
+  {
+   "n": 76,
+   "crop": "strawberry",
+   "field": "fields/spacing_in_row_in/1",
+   "url": "https://extension.umn.edu/fruit/growing-strawberries-home-garden",
+   "verdict": "yes",
+   "note": "Quote found on the page as written.",
+   "corrected_value": null
+  },
+  {
+   "n": 77,
+   "crop": "strawberry",
+   "field": "fields/spacing_in_row_in/2",
+   "url": "https://extension.usu.edu/yardandgarden/research/strawberries-in-the-garden",
+   "verdict": "yes",
+   "note": "Quote found on the page as written.",
+   "corrected_value": null
+  },
+  {
+   "n": 78,
+   "crop": "strawberry",
+   "field": "fields/spacing_in_row_in/3",
+   "url": "https://extension.oregonstate.edu/catalog/ec-1307-growing-strawberries-your-home-garden",
+   "verdict": "yes",
+   "note": "Quote found on the page as written.",
+   "corrected_value": null
+  },
+  {
+   "n": 79,
+   "crop": "strawberry",
+   "field": "fields/spacing_in_row_in/4",
+   "url": "https://extension.colostate.edu/topic-areas/yard-garden/strawberries-for-the-home-garden-7-000/",
+   "verdict": "yes",
+   "note": "Quote found on the page as written.",
+   "corrected_value": null
+  },
+  {
+   "n": 80,
+   "crop": "strawberry",
+   "field": "fields/spacing_in_row_in/5",
+   "url": "https://content.ces.ncsu.edu/extension-gardener-handbook/14-small-fruits",
+   "verdict": "yes",
+   "note": "Quote found on the page as written.",
+   "corrected_value": null
+  },
+  {
+   "n": 81,
+   "crop": "strawberry",
+   "field": "fields/spacing_in_row_in/6",
+   "url": "https://extension.unh.edu/sites/default/files/migrated_unmanaged_files/Resource007790_Rep11405.pdf",
+   "verdict": "yes",
+   "note": "Quote found on the page as written.",
+   "corrected_value": null
+  },
+  {
+   "n": 82,
+   "crop": "strawberry",
+   "field": "fields/spacing_between_rows_in/0",
+   "url": "https://extension.psu.edu/growing-strawberries",
+   "verdict": "yes",
+   "note": "Same sentence as above (June-bearing).",
+   "corrected_value": null
+  },
+  {
+   "n": 83,
+   "crop": "strawberry",
+   "field": "fields/spacing_between_rows_in/1",
+   "url": "https://extension.umn.edu/fruit/growing-strawberries-home-garden",
+   "verdict": "yes",
+   "note": "Quote found on the page as written.",
+   "corrected_value": null
+  },
+  {
+   "n": 84,
+   "crop": "strawberry",
+   "field": "fields/spacing_between_rows_in/2",
+   "url": "https://extension.oregonstate.edu/catalog/ec-1307-growing-strawberries-your-home-garden",
+   "verdict": "yes",
+   "note": "Quote found on the page as written.",
+   "corrected_value": null
+  },
+  {
+   "n": 85,
+   "crop": "strawberry",
+   "field": "fields/spacing_between_rows_in/3",
+   "url": "https://content.ces.ncsu.edu/extension-gardener-handbook/14-small-fruits",
+   "verdict": "yes",
+   "note": "Quote found on the page as written.",
+   "corrected_value": null
+  },
+  {
+   "n": 86,
+   "crop": "strawberry",
+   "field": "fields/depth_in/0",
+   "url": "https://extension.oregonstate.edu/catalog/ec-1307-growing-strawberries-your-home-garden",
+   "verdict": "yes",
+   "note": "Quote found on the page as written.",
+   "corrected_value": null
+  },
+  {
+   "n": 87,
+   "crop": "strawberry",
+   "field": "fields/depth_in/1",
+   "url": "https://content.ces.ncsu.edu/extension-gardener-handbook/14-small-fruits",
+   "verdict": "yes",
+   "note": "Quote found on the page as written.",
+   "corrected_value": null
+  },
+  {
+   "n": 88,
+   "crop": "strawberry",
+   "field": "fields/depth_in/2",
+   "url": "https://extension.colostate.edu/topic-areas/yard-garden/strawberries-for-the-home-garden-7-000/",
+   "verdict": "yes",
+   "note": "Quote found on the page as written.",
+   "corrected_value": null
+  },
+  {
+   "n": 89,
+   "crop": "strawberry",
+   "field": "fields/days_to_harvest/0",
+   "url": "https://extension.oregonstate.edu/catalog/ec-1307-growing-strawberries-your-home-garden",
+   "verdict": "yes",
+   "note": "Quote found on the page as written.",
+   "corrected_value": null
+  },
+  {
+   "n": 90,
+   "crop": "strawberry",
+   "field": "fields/days_to_harvest/1",
+   "url": "https://extension.unh.edu/sites/default/files/migrated_unmanaged_files/Resource007790_Rep11405.pdf",
+   "verdict": "yes",
+   "note": "Quote found on the page as written.",
+   "corrected_value": null
+  },
+  {
+   "n": 91,
+   "crop": "strawberry",
+   "field": "fields/days_to_harvest/2",
+   "url": "https://content.ces.ncsu.edu/extension-gardener-handbook/14-small-fruits",
+   "verdict": "yes",
+   "note": "Quote found on the page as written.",
+   "corrected_value": null
+  },
+  {
+   "n": 92,
+   "crop": "strawberry",
+   "field": "fields/days_to_harvest/3",
+   "url": "https://extension.umn.edu/fruit/growing-strawberries-home-garden",
+   "verdict": "yes",
+   "note": "Quote found on the page as written.",
+   "corrected_value": null
+  },
+  {
+   "n": 93,
+   "crop": "strawberry",
+   "field": "fields/first_year_flowers/0",
+   "url": "https://extension.colostate.edu/topic-areas/yard-garden/strawberries-for-the-home-garden-7-000/",
+   "verdict": "yes",
+   "note": "Quote found on the page as written.",
+   "corrected_value": null
+  },
+  {
+   "n": 94,
+   "crop": "strawberry",
+   "field": "fields/first_year_flowers/1",
+   "url": "https://extension.psu.edu/growing-strawberries",
+   "verdict": "yes",
+   "note": "Quote found on the page as written.",
+   "corrected_value": null
+  },
+  {
+   "n": 95,
+   "crop": "strawberry",
+   "field": "fields/first_year_flowers/2",
+   "url": "https://extension.oregonstate.edu/catalog/ec-1307-growing-strawberries-your-home-garden",
+   "verdict": "yes",
+   "note": "Quote found on the page as written.",
+   "corrected_value": null
+  },
+  {
+   "n": 96,
+   "crop": "strawberry",
+   "field": "fields/sun/0",
+   "url": "https://extension.colostate.edu/topic-areas/yard-garden/strawberries-for-the-home-garden-7-000/",
+   "verdict": "yes",
+   "note": "Quote found on the page as written.",
+   "corrected_value": null
+  },
+  {
+   "n": 97,
+   "crop": "strawberry",
+   "field": "fields/sun/1",
+   "url": "https://extension.umn.edu/fruit/growing-strawberries-home-garden",
+   "verdict": "yes",
+   "note": "Quote found on the page as written.",
+   "corrected_value": null
+  },
+  {
+   "n": 98,
+   "crop": "strawberry",
+   "field": "fields/watch_out",
+   "url": "https://extension.colostate.edu/topic-areas/yard-garden/strawberries-for-the-home-garden-7-000/",
+   "verdict": "yes",
+   "note": "Quote found on the page as written.",
+   "corrected_value": null
+  },
+  {
+   "n": 99,
+   "crop": "strawberry",
+   "field": "caveats/0",
+   "url": "https://extension.oregonstate.edu/catalog/ec-1307-growing-strawberries-your-home-garden",
+   "verdict": "yes",
+   "note": "Quote found on the page as written.",
+   "corrected_value": null
+  },
+  {
+   "n": 100,
+   "crop": "strawberry",
+   "field": "caveats/1",
+   "url": "https://extension.oregonstate.edu/catalog/ec-1307-growing-strawberries-your-home-garden",
+   "verdict": "yes",
+   "note": "Quote found on the page as written.",
+   "corrected_value": null
+  },
+  {
+   "n": 101,
+   "crop": "strawberry",
+   "field": "caveats/2",
+   "url": "https://content.ces.ncsu.edu/extension-gardener-handbook/14-small-fruits",
+   "verdict": "yes",
+   "note": "Quote found on the page as written.",
+   "corrected_value": null
+  },
+  {
+   "n": 102,
+   "crop": "strawberry",
+   "field": "caveats/3",
+   "url": "https://extension.psu.edu/growing-strawberries",
+   "verdict": "yes",
+   "note": "Quote found on the page as written.",
+   "corrected_value": null
+  },
+  {
+   "n": 103,
+   "crop": "strawberry",
+   "field": "caveats/4",
+   "url": "https://extension.unh.edu/sites/default/files/migrated_unmanaged_files/Resource007790_Rep11405.pdf",
+   "verdict": "yes",
+   "note": "Quote found on the page as written.",
+   "corrected_value": null
+  }
+ ],
+ "questions": {
+  "1_garlic_average_first_frost": {
+   "answer": "No. None of the sources ties garlic planting to the average (50%, 32°F) first fall frost. The northern sources use 'killing frost' (undefined) or 'hard frost'/ground freezing; the southern ones give calendar dates; only UC Santa Clara says 'first frost' without defining it.",
+   "by_source": [
+    {
+     "source": "UMN Extension",
+     "region": "Minnesota",
+     "quote": "Plant cloves in the fall, usually one or two weeks after the first killing frost.",
+     "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-garlic"
+    },
+    {
+     "source": "Cornell (Reiners column)",
+     "region": "New York",
+     "quote": "usually after the first hard frost in early to mid-October ... About one or two weeks after the first killing frost in the fall, it's time to plant.",
+     "url": "https://cals.cornell.edu/school-integrative-plant-science/school-sections/horticulture-section/outreach-and-extension/pandemic-vegetable-gardening/pandemic-vegetable-gardening-2020-archive/plan-garlic-fall"
+    },
+    {
+     "source": "Wisconsin Horticulture",
+     "region": "Wisconsin",
+     "quote": "In Wisconsin, garlic should be planted in later summer or fall, usually within a week or two after the first killing frost.",
+     "url": "https://hort.extension.wisc.edu/articles/garlic-allium-sativum/"
+    },
+    {
+     "source": "UNH Extension",
+     "region": "Northern New England (NH)",
+     "quote": "The ideal planting time ranges from October (for Northern sites) to November (for more Southern sites). ... Once the ground is frozen, add mulch",
+     "url": "https://extension.unh.edu/sites/default/files/migrated_unmanaged_files/Resource006097_Rep8611.pdf",
+     "note": "Calendar months only; ground freezing is for mulching, not planting."
+    },
+    {
+     "source": "Virginia Cooperative Extension 426-331",
+     "region": "Virginia, zones 6a-8b",
+     "quote": "Garlic | not recommended | Oct 1-Oct 30 | not recommended | Oct 1-Oct 30",
+     "url": "https://www.pubs.ext.vt.edu/426/426-331/426-331.html",
+     "note": "Calendar dates per zone; the same publication's Table 1 gives 'average (50% chance) ... first fall frost' per subzone, but garlic is not stated relative to it. Read against that table the window sits about -5.6 to +1.4 weeks around it."
+    },
+    {
+     "source": "UMD Extension",
+     "region": "Maryland",
+     "quote": "Plant individual cloves mid-late October so they have time to grow roots and a few leaves before cold weather sets in.",
+     "url": "https://extension.umd.edu/resource/growing-garlic-home-garden"
+    },
+    {
+     "source": "NC State planting calendar",
+     "region": "Central North Carolina (statewide Handbook table: Eastern, Piedmont, Western)",
+     "quote": "Garlic | B = 180-210 | 4–6 | B cells Sep 15 through Nov 15",
+     "url": "https://content.ces.ncsu.edu/central-north-carolina-planting-calendar-for-annual-vegetables-fruits-and-herbs"
+    },
+    {
+     "source": "UC Master Gardeners Santa Clara County",
+     "region": "Santa Clara County, California (San Jose zone 10a)",
+     "quote": "Garlic is best planted in late fall, at least two weeks before the first frost (mid-October through the end of November).",
+     "url": "https://ucanr.edu/site/uc-master-gardeners-santa-clara-county/garlic",
+     "note": "'first frost' is not defined; San Jose freezes in 76% of years (cities.json)."
+    },
+    {
+     "source": "Texas AgriLife (Masabni), commercial",
+     "region": "Texas",
+     "quote": "Optimum Time  Soil temperature at 2\" depth <85°F",
+     "url": "https://aggie-horticulture.tamu.edu/vegetable/wp-content/uploads/sites/10/2011/10/garlic.pdf"
+    }
+   ],
+   "implication": "A frost-relative garlic window is the site's own conversion in every case. The zone split pass1 proposes matches the sources better than one window: northern (MN, NY, WI, NH) after the first killing/hard frost; Virginia, Maryland, NC, California before the average first frost."
+  },
+  "2_potato_window": {
+   "answer": "UNH's -2 to -1 weeks is too narrow as a single window: every other source starts earlier (about -3 to -7 weeks) and several run past the last-frost date. No source opened covers zones 9-10 (no Texas, Florida, Gulf or California potato source).",
+   "by_source": [
+    {
+     "source": "UNH",
+     "region": "New Hampshire",
+     "range": "-2 to -1 weeks (stated)",
+     "quote": "Plant seed potatoes in garden 1-2 weeks before last frost",
+     "url": "https://extension.unh.edu/resource/growing-vegetables-when-plant-your-vegetable-garden-fact-sheet"
+    },
+    {
+     "source": "UMN",
+     "region": "Minnesota",
+     "range": "early April vs Minneapolis Apr 23: about -3 to -2 weeks (our conversion)",
+     "quote": "Plant tuber pieces as soon as the soil warms; early April in the Twin Cities area.",
+     "url": "https://extension.umn.edu/vegetables/growing-potatoes"
+    },
+    {
+     "source": "Illinois Extension",
+     "region": "Illinois",
+     "range": "March or early April vs Chicago Apr 16: about -6.6 to -0.9 weeks (our conversion); midseason/late varieties to July 1",
+     "quote": "Early, midseason, and late varieties all may be planted in March or early April. ... Midseason and late varieties may be planted as late as the first of July.",
+     "url": "https://extension.illinois.edu/gardening/potato"
+    },
+    {
+     "source": "UMD",
+     "region": "Maryland",
+     "range": "Mar 15-May 1 (early varieties through Jun 1); vs zone 7 Apr 5: -3.0 to +3.7 weeks (our conversion)",
+     "quote": "Plant potatoes from March 15 to May 1, depending on your location.",
+     "url": "https://extension.umd.edu/resource/growing-potatoes-home-garden"
+    },
+    {
+     "source": "VCE 426-331",
+     "region": "Virginia zones 6a-8b",
+     "range": "start -4.4 to -6.7 weeks vs VCE's own 50% last-frost table (-2.7 to -5.0 vs site zones.json); end +0.3 to +6.4",
+     "quote": "Potatoes | March 10-May 20 | not recommended | March 1-May 10 | not recommended",
+     "url": "https://www.pubs.ext.vt.edu/426/426-331/426-331.html"
+    },
+    {
+     "source": "NC State central NC calendar",
+     "region": "Central North Carolina",
+     "range": "Feb 15-Mar 31 vs Charlotte Mar 30: -6.1 to 0 weeks (our conversion)",
+     "quote": "Potatoes, Irish | Tu = 95–120 | 10 | Tu cells Feb 15, Mar 1, Mar 15",
+     "url": "https://content.ces.ncsu.edu/central-north-carolina-planting-calendar-for-annual-vegetables-fruits-and-herbs"
+    }
+   ],
+   "implication": "The sources together support starting about 4 to 6 weeks before last frost (soil workable/45°F per UMD) through about the frost date. pass1's [-4,-1] is inside that; [-6,0] would match NC/VCE/Illinois more closely. Zones 9-10 remain unsourced."
+  },
+  "3_strawberry_vs_last_frost": {
+   "answer": "No extension source opened gives spring planting of dormant bare-root strawberries as weeks before/after the last frost. Two pages tie a subset to the frost date: UMN (potted plants after frost risk) and UMD (tissue-cultured plants only after the last frost date). Everything else is 'as soon as soil can be worked' or calendar months, and two (USU, NC State) say frost does not need to be waited for.",
+   "by_source": [
+    {
+     "source": "UMN Extension",
+     "quote": "Plant dormant strawberry transplants in spring when the soil is warm enough to easily get a trowel into. Potted plants should be planted soon after purchase after the risk of frost is past.",
+     "url": "https://extension.umn.edu/fruit/growing-strawberries-home-garden"
+    },
+    {
+     "source": "UMD Extension, Starting a home fruit garden (new this check)",
+     "quote": "Tissue-cultured plants are grown in a greenhouse and are more cold-sensitive at first than plants propagated outdoors, so plant them only after the last frost date.",
+     "url": "https://extension.umd.edu/resource/starting-home-fruit-garden",
+     "note": "General fruit page; names strawberry among tissue-cultured fruits. Same page: 'The best time to plant is late February through March, before buds open' (all fruit plants, Maryland)."
+    },
+    {
+     "source": "Illinois Extension, Growing strawberries (new this check)",
+     "quote": "Strawberries should be planted as soon as the ground can be prepared in the spring. Do not plant if the soil is wet. Planting is best done in March or April in Illinois",
+     "url": "https://extension.illinois.edu/small-fruits/growing-strawberries",
+     "note": "Mar 1-Apr 30 vs Chicago p50 Apr 16 = about -6.6 to +2.0 weeks (our conversion)."
+    },
+    {
+     "source": "Purdue HO-46 (new this check)",
+     "quote": "The ground should be worked as soon as possible in the spring, and the plants should be set early in order to obtain the best growth and plant production in the first year.",
+     "url": "https://ag.purdue.edu/department/hla/extension/extension-publications-library/ext-pubs/ho-46-w.html"
+    },
+    {
+     "source": "UConn Home & Garden (new this check)",
+     "quote": "Early Spring: Spring planting gives the longest time for plants to become established ... [divided crowns] should be planted as soon as the ground can be worked in the spring",
+     "url": "https://homegarden.cahnr.uconn.edu/factsheets/strawberries/"
+    },
+    {
+     "source": "UGA C883 (new this check)",
+     "quote": "In the matted row system, plants are set out one spring and fruit the next. ... Set plants from September 15 to November 1 in south and middle Georgia (usually early October is the best time).",
+     "url": "https://extension.uga.edu/publications/detail.html?number=C883"
+    },
+    {
+     "source": "USU",
+     "quote": "Since the plants are dormant, there is no need to wait until after the risk of spring frost has passed.",
+     "url": "https://extension.usu.edu/yardandgarden/research/strawberries-in-the-garden"
+    },
+    {
+     "source": "NC State Handbook ch.14",
+     "quote": "In the spring, the temperature should be 40 to 50°F; a spring frost generally does not harm the vegetative growth of new strawberry plants.",
+     "url": "https://content.ces.ncsu.edu/extension-gardener-handbook/14-small-fruits"
+    }
+   ],
+   "not_opened": [
+    "UNH strawberry PDF Resource006095_Rep8605.pdf (proxy connection dropped twice)",
+    "Iowa State and UMD strawberry pages tried at guessed URLs returned 404; WVU returned 403"
+   ],
+   "implication": "A frost-relative strawberry window would be the site's own conversion of 'as soon as the soil can be worked', the same basis as peas (-6 to -4 in crops.json), with potted and tissue-cultured plants at 0 or later."
+  }
+ },
+ "cost": "$0"
+}

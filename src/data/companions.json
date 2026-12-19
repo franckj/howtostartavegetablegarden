@@ -1,0 +1,815 @@
+{
+ "note": "Companion pairings for the 12 crops. Built 2026-12-19 from research/companions-2026-12-19-pass1.json with the fixes of the separate check (research/companions-2026-12-19-check.json). Every line has its source page and a quote. evidence: tested = a field or greenhouse study; advice = an extension service recommends it and says why; chart = listed on the UC Master Gardener (San Diego) companion chart, which gives no reason; unproven = a common claim that a university source says is not supported.",
+ "general_sources": [
+  {
+   "name": "WSU Extension EM128E, \"Gardening with Companion Plants\" (Linda Chalker-Scott, 2023)",
+   "url": "https://pubs.extension.wsu.edu/?p=11537",
+   "quote": "Popular books, charts, and online resources about companion plants are readily available, but most lack any credible, supporting science."
+  },
+  {
+   "name": "UMass Amherst Extension, \"Companion Planting in the Vegetable Garden\"",
+   "url": "https://www.umass.edu/agriculture-food-environment/home-lawn-garden/fact-sheets/companion-planting-in-vegetable-garden",
+   "quote": "The number of rigorous scientific studies regarding companion planting is small"
+  },
+  {
+   "name": "University of Arizona Cooperative Extension, Backyard Gardener #254 \"Companion Planting\" (Jeff Schalau, 2024)",
+   "url": "https://www.extension.arizona.edu/sites/default/files/2024-10/CompanionPlanting.pdf",
+   "quote": "Traditional “companion plant” charts have entertainment, not scientific, value."
+  },
+  {
+   "name": "University of Arizona Cooperative Extension, \"The Art of Companion Planting\" (2023)",
+   "url": "https://extension.arizona.edu/sites/extension.arizona.edu/files/attachment/CompanionPlantingApr2023.pdf",
+   "quote": "Companion planting is not a proven science. The basis for this type of gardening comes from folklore and experimentation."
+  },
+  {
+   "name": "University of Minnesota Extension, \"Companion planting in home gardens\"",
+   "url": "https://extension.umn.edu/planting-and-growing-guides/companion-planting-home-gardens",
+   "quote": "While gardening charts online will provide you with long lists of plants that repel insects, these are not always accurate or backed by research."
+  }
+ ],
+ "crops": {
+  "tomato": {
+   "good": [
+    {
+     "partner": "Basil (with marigolds)",
+     "benefit": "Basil and marigolds planted together reduced thrips on tomatoes in field and greenhouse studies. Basil alone was not tested.",
+     "evidence": "tested",
+     "source_name": "University of Minnesota Extension, \"Companion planting in home gardens\"",
+     "url": "https://extension.umn.edu/planting-and-growing-guides/companion-planting-home-gardens",
+     "quote": "A few studies show that basil and marigolds can be effective at reducing thrip populations in tomatoes in both field and greenhouse conditions."
+    },
+    {
+     "partner": "French marigold",
+     "benefit": "French marigolds grown alongside tomatoes slowed whitefly build-up in two greenhouse trials (not tested outdoors).",
+     "evidence": "tested",
+     "source_name": "Conboy et al. 2019, PLOS ONE 14(3): e0213071 (PMC full text)",
+     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6396911/",
+     "quote": "Here we show that association with marigolds significantly slows whitefly population development."
+    },
+    {
+     "partner": "Lettuce",
+     "benefit": "Lettuce grows in the shade under tomato plants, sharing the same space at the same time.",
+     "evidence": "advice",
+     "source_name": "UMass Amherst Extension, \"Companion Planting in the Vegetable Garden\"",
+     "url": "https://www.umass.edu/agriculture-food-environment/home-lawn-garden/fact-sheets/companion-planting-in-vegetable-garden",
+     "quote": "lettuce under tomatoes or eggplant"
+    },
+    {
+     "partner": "Carrot",
+     "benefit": "Tall tomato plants shade carrots growing beneath them.",
+     "evidence": "advice",
+     "source_name": "University of Arizona Cooperative Extension, \"The Art of Companion Planting\" (2023)",
+     "url": "https://extension.arizona.edu/sites/extension.arizona.edu/files/attachment/CompanionPlantingApr2023.pdf",
+     "quote": "Larger/taller plants offer shade for smaller plants growing under them (tomatoes with carrots)"
+    },
+    {
+     "partner": "Parsley",
+     "benefit": "Listed as a compatible companion in the UC Master Gardener chart; the chart gives no reason.",
+     "evidence": "chart",
+     "source_name": "UC Master Gardeners of San Diego County (UC ANR), \"Companion Planting Chart\" (from UC Davis Edible Landscaping Handbook / ATTRA)",
+     "url": "https://ucanr.edu/site/uc-master-gardener-program-san-diego-county/article/companion-planting-chart",
+     "quote": "Parsley Tomato, asparagus"
+    },
+    {
+     "partner": "Onion family (onion, chives)",
+     "benefit": "Listed as a compatible companion in the UC Master Gardener chart; the chart gives no reason.",
+     "evidence": "chart",
+     "source_name": "UC Master Gardeners of San Diego County (UC ANR), \"Companion Planting Chart\" (from UC Davis Edible Landscaping Handbook / ATTRA)",
+     "url": "https://ucanr.edu/site/uc-master-gardener-program-san-diego-county/article/companion-planting-chart",
+     "quote": "Tomato Basil, onion family, nasturtium, marigold, asparagus, carrot, parsley, cucumber"
+    }
+   ],
+   "avoid": [
+    {
+     "partner": "Potato",
+     "benefit": "Late blight infects both crops and overwinters on potato tubers, so keep them apart.",
+     "evidence": "advice",
+     "source_name": "WSU HortSense, \"Tomato: Late blight\"",
+     "url": "https://hortsense.cahnrs.wsu.edu/fact-sheet/tomato-late-blight/",
+     "quote": "Do not plant potatoes and tomatoes in close proximity."
+    },
+    {
+     "partner": "Sweet corn (once it silks)",
+     "benefit": "Corn earworm moths leave browning corn silks and lay eggs on nearby tomatoes (same insect as tomato fruitworm).",
+     "evidence": "advice",
+     "source_name": "Utah State University Extension, \"Corn Earworm / Tomato Fruitworm\"",
+     "url": "https://extension.usu.edu/planthealth/ipm/notes_ag/veg-tomato-fruitworm-corn-earworm",
+     "quote": "Avoid planting tomato, pepper, and eggplant near post-silking corn fields."
+    },
+    {
+     "partner": "Black walnut tree",
+     "benefit": "Juglone from walnut roots harms tomatoes; keep beds out of the root zone. Wisconsin notes its list is based on observation, not formal testing.",
+     "evidence": "advice",
+     "source_name": "University of Wisconsin-Madison Extension, \"Black Walnut Toxicity\"",
+     "url": "https://hort.extension.wisc.edu/articles/black-walnut/",
+     "quote": "Vegetables such as tomato, potato, eggplant and pepper, and ornamentals such as lilac, peony, rhododendron and azalea are particularly sensitive to juglone."
+    },
+    {
+     "partner": "Fennel",
+     "benefit": "Listed as incompatible in the UC Master Gardener chart; the chart gives no reason.",
+     "evidence": "chart",
+     "source_name": "UC Master Gardeners of San Diego County (UC ANR), \"Companion Planting Chart\" (from UC Davis Edible Landscaping Handbook / ATTRA)",
+     "url": "https://ucanr.edu/site/uc-master-gardener-program-san-diego-county/article/companion-planting-chart",
+     "quote": "Corn, Irish potato, fennel, cabbage family"
+    },
+    {
+     "partner": "Cabbage family (kale, cabbage, broccoli)",
+     "benefit": "Listed as incompatible in the UC Master Gardener chart; the chart gives no reason.",
+     "evidence": "chart",
+     "source_name": "UC Master Gardeners of San Diego County (UC ANR), \"Companion Planting Chart\" (from UC Davis Edible Landscaping Handbook / ATTRA)",
+     "url": "https://ucanr.edu/site/uc-master-gardener-program-san-diego-county/article/companion-planting-chart",
+     "quote": "Corn, Irish potato, fennel, cabbage family"
+    }
+   ],
+   "claim": []
+  },
+  "pepper": {
+   "good": [
+    {
+     "partner": "Basil",
+     "benefit": "Basil was one of four intercrops that, as a group, reduced pepper weevils on jalapeño in a Florida study (yield not changed).",
+     "evidence": "tested",
+     "source_name": "Adeleye et al. 2022, Crop Protection 154 (abstract, FAO AGRIS)",
+     "url": "https://agris.fao.org/search/en/records/65deb11a4c5aef494fdd5ae9",
+     "quote": "The non-host plant treatments reduced the number of pepper weevil adults found on jalapeño plants, infested fruit, and pepper weevils in infested fruit"
+    },
+    {
+     "partner": "French marigold",
+     "benefit": "French marigold was one of four intercrops that, as a group, reduced pepper weevils on jalapeño in the same study (yield not changed).",
+     "evidence": "tested",
+     "source_name": "Adeleye et al. 2022, Crop Protection 154 (abstract, FAO AGRIS)",
+     "url": "https://agris.fao.org/search/en/records/65deb11a4c5aef494fdd5ae9",
+     "quote": "Tagetes patula L. (marigold), Brassica oleracea L. (cabbage), and Coriandrum sativum L. (cilantro)) with jalapeño pepper on pepper weevil population suppression"
+    },
+    {
+     "partner": "Annual pollinator flowers",
+     "benefit": "Pollinator-attracting flowers planted with habanero peppers raised pepper yields in a Texas A&M study.",
+     "evidence": "tested",
+     "source_name": "Texas A&M AgriLife Today, on Montoya et al. 2020, HortScience (pollinator companion plantings)",
+     "url": "https://agrilifetoday.tamu.edu/2021/09/01/benefits-of-pollinator-attracting-companion-plants/",
+     "quote": "Montoya’s research found that the yield of peppers and some cucumbers did increase whether using annuals or perennials."
+    },
+    {
+     "partner": "Lettuce, spinach or basil (early crop)",
+     "benefit": "Sow a quick spring crop first and set pepper transplants into the same bed as it matures.",
+     "evidence": "advice",
+     "source_name": "University of Minnesota Extension, \"Companion planting in home gardens\"",
+     "url": "https://extension.umn.edu/planting-and-growing-guides/companion-planting-home-gardens",
+     "quote": "planting lettuce, spinach, or basil early in the season, and transplanting peppers or tomatoes into the same bed"
+    }
+   ],
+   "avoid": [
+    {
+     "partner": "Sweet corn (once it silks)",
+     "benefit": "Corn earworm moths move from browning corn silks to nearby peppers to lay eggs.",
+     "evidence": "advice",
+     "source_name": "Utah State University Extension, \"Corn Earworm / Tomato Fruitworm\"",
+     "url": "https://extension.usu.edu/planthealth/ipm/notes_ag/veg-tomato-fruitworm-corn-earworm",
+     "quote": "Avoid planting tomato, pepper, and eggplant near post-silking corn fields."
+    }
+   ],
+   "claim": [
+    {
+     "partner": "Black walnut tree",
+     "benefit": "Often said to harm peppers. Iowa State says very little research shows a consistent juglone effect, and poor growth near walnuts also comes from shade and dry soil.",
+     "evidence": "unproven",
+     "source_name": "Iowa State University Extension Yard and Garden, juglone-sensitive plants FAQ",
+     "url": "https://yardandgarden.extension.iastate.edu/faq/what-plants-are-sensitive-juglone-produced-black-walnuts",
+     "quote": "This includes members of the tomato family (tomato, potato, eggplant, pepper)"
+    }
+   ]
+  },
+  "cucumber": {
+   "good": [
+    {
+     "partner": "Annual pollinator flowers",
+     "benefit": "Pollinator-attracting companion flowers raised some cucumber yields in a Texas A&M study.",
+     "evidence": "tested",
+     "source_name": "Texas A&M AgriLife Today, on Montoya et al. 2020, HortScience (pollinator companion plantings)",
+     "url": "https://agrilifetoday.tamu.edu/2021/09/01/benefits-of-pollinator-attracting-companion-plants/",
+     "quote": "Montoya’s research found that the yield of peppers and some cucumbers did increase whether using annuals or perennials."
+    },
+    {
+     "partner": "Blue Hubbard squash (trap crop)",
+     "benefit": "Blue Hubbard squash draws cucumber beetles to it; in the tested method the beetles are then killed on the trap plants with a small spray, sparing the cucumbers.",
+     "evidence": "tested",
+     "source_name": "University of Missouri IPM (Lincoln University research), cucumber beetle and squash bug trap cropping",
+     "url": "https://ipm.missouri.edu/MEG/2017/2/controlling_cucumber_beetles_and_squash_bugs_in_cucurbit_crops/",
+     "quote": "Blue Hubbard squash is a very attractive plant to cucumber beetles and squash bugs and therefore it is an excellent trap crop plant."
+    },
+    {
+     "partner": "Bush beans",
+     "benefit": "Listed as a compatible companion in the UC Master Gardener chart; the chart gives no reason.",
+     "evidence": "chart",
+     "source_name": "UC Master Gardeners of San Diego County (UC ANR), \"Companion Planting Chart\" (from UC Davis Edible Landscaping Handbook / ATTRA)",
+     "url": "https://ucanr.edu/site/uc-master-gardener-program-san-diego-county/article/companion-planting-chart",
+     "quote": "Cucumber Beans, corn, English peas, sunflowers, radish"
+    },
+    {
+     "partner": "Peas",
+     "benefit": "Listed as a compatible companion in the UC Master Gardener chart; the chart gives no reason.",
+     "evidence": "chart",
+     "source_name": "UC Master Gardeners of San Diego County (UC ANR), \"Companion Planting Chart\" (from UC Davis Edible Landscaping Handbook / ATTRA)",
+     "url": "https://ucanr.edu/site/uc-master-gardener-program-san-diego-county/article/companion-planting-chart",
+     "quote": "Cucumber Beans, corn, English peas, sunflowers, radish"
+    },
+    {
+     "partner": "Radish",
+     "benefit": "Listed as a compatible companion in the UC Master Gardener chart; the chart gives no reason.",
+     "evidence": "chart",
+     "source_name": "UC Master Gardeners of San Diego County (UC ANR), \"Companion Planting Chart\" (from UC Davis Edible Landscaping Handbook / ATTRA)",
+     "url": "https://ucanr.edu/site/uc-master-gardener-program-san-diego-county/article/companion-planting-chart",
+     "quote": "Cucumber Beans, corn, English peas, sunflowers, radish"
+    },
+    {
+     "partner": "Lettuce",
+     "benefit": "Listed as a compatible companion in the UC Master Gardener chart; the chart gives no reason.",
+     "evidence": "chart",
+     "source_name": "UC Master Gardeners of San Diego County (UC ANR), \"Companion Planting Chart\" (from UC Davis Edible Landscaping Handbook / ATTRA)",
+     "url": "https://ucanr.edu/site/uc-master-gardener-program-san-diego-county/article/companion-planting-chart",
+     "quote": "Lettuce Carrot, radish, strawberry, cucumber"
+    }
+   ],
+   "avoid": [
+    {
+     "partner": "Potato",
+     "benefit": "Listed as incompatible in the UC Master Gardener chart; the chart gives no reason.",
+     "evidence": "chart",
+     "source_name": "UC Master Gardeners of San Diego County (UC ANR), \"Companion Planting Chart\" (from UC Davis Edible Landscaping Handbook / ATTRA)",
+     "url": "https://ucanr.edu/site/uc-master-gardener-program-san-diego-county/article/companion-planting-chart",
+     "quote": "Cucumber Beans, corn, English peas, sunflowers, radish Irish potato, aromatic herbs"
+    },
+    {
+     "partner": "Aromatic herbs",
+     "benefit": "Listed as incompatible in the UC Master Gardener chart; the chart gives no reason.",
+     "evidence": "chart",
+     "source_name": "UC Master Gardeners of San Diego County (UC ANR), \"Companion Planting Chart\" (from UC Davis Edible Landscaping Handbook / ATTRA)",
+     "url": "https://ucanr.edu/site/uc-master-gardener-program-san-diego-county/article/companion-planting-chart",
+     "quote": "Cucumber Beans, corn, English peas, sunflowers, radish Irish potato, aromatic herbs"
+    }
+   ],
+   "claim": []
+  },
+  "zucchini": {
+   "good": [
+    {
+     "partner": "Nasturtium",
+     "benefit": "Nasturtium planted with squash reduced squash bug numbers in research.",
+     "evidence": "tested",
+     "source_name": "University of Minnesota Extension, \"Companion planting in home gardens\"",
+     "url": "https://extension.umn.edu/planting-and-growing-guides/companion-planting-home-gardens",
+     "quote": "This age-old practice is supported by research, showing that nasturtium can help to reduce squash bug populations."
+    },
+    {
+     "partner": "Marigold",
+     "benefit": "Marigolds planted around zucchini reduced squash bug and striped cucumber beetle damage in an Iowa State study, which called its results indicative, not conclusive.",
+     "evidence": "tested",
+     "source_name": "University of Arizona Cooperative Extension, \"The Art of Companion Planting\" (2023)",
+     "url": "https://extension.arizona.edu/sites/extension.arizona.edu/files/attachment/CompanionPlantingApr2023.pdf",
+     "quote": "Planting marigolds around zucchini plants significantly reduced the damage from squash bugs and striped cucumber beetle"
+    },
+    {
+     "partner": "Sweet alyssum (with African marigold)",
+     "benefit": "In a Florida study these flowers raised the number of aphid predators in squash, with a slight yield gain.",
+     "evidence": "tested",
+     "source_name": "University of Minnesota Extension, \"Companion planting in home gardens\"",
+     "url": "https://extension.umn.edu/planting-and-growing-guides/companion-planting-home-gardens",
+     "quote": "African marigolds and sweet alyssum were planted with squash, which increased the number of natural enemies of aphids"
+    },
+    {
+     "partner": "Blue Hubbard squash (trap crop)",
+     "benefit": "Blue Hubbard squash draws cucumber beetles and squash bugs away from other squash; in the tested method they are killed on the trap plants with a small spray.",
+     "evidence": "tested",
+     "source_name": "University of Missouri IPM (Lincoln University research), cucumber beetle and squash bug trap cropping",
+     "url": "https://ipm.missouri.edu/MEG/2017/2/controlling_cucumber_beetles_and_squash_bugs_in_cucurbit_crops/",
+     "quote": "Blue Hubbard squash is a very attractive plant to cucumber beetles and squash bugs and therefore it is an excellent trap crop plant."
+    },
+    {
+     "partner": "Corn and beans (Three Sisters)",
+     "benefit": "In a Three Sisters planting, squash leaves shade the soil under corn and beans, keeping it moist and holding back weeds. UMass describes it with sprawling winter squash rather than zucchini.",
+     "evidence": "advice",
+     "source_name": "UMass Amherst Extension, \"Companion Planting in the Vegetable Garden\"",
+     "url": "https://www.umass.edu/agriculture-food-environment/home-lawn-garden/fact-sheets/companion-planting-in-vegetable-garden",
+     "quote": "low-growing, large-leaved squash plants shade the ground to help the soil stay moist and suppress weeds"
+    }
+   ],
+   "avoid": [
+    {
+     "partner": "Potato",
+     "benefit": "Listed as incompatible in the UC Master Gardener chart; the chart gives no reason.",
+     "evidence": "chart",
+     "source_name": "UC Master Gardeners of San Diego County (UC ANR), \"Companion Planting Chart\" (from UC Davis Edible Landscaping Handbook / ATTRA)",
+     "url": "https://ucanr.edu/site/uc-master-gardener-program-san-diego-county/article/companion-planting-chart",
+     "quote": "Squash Nasturtium, corn, marigold Irish potato"
+    }
+   ],
+   "claim": []
+  },
+  "lettuce": {
+   "good": [
+    {
+     "partner": "Sweet alyssum",
+     "benefit": "Alyssum flowers draw hoverflies whose larvae eat aphids in lettuce; a UC study found aphids greatly reduced.",
+     "evidence": "tested",
+     "source_name": "UC Davis News, \"Aphid relief: sweet alyssum\" (UC SAREP-funded study, 1992)",
+     "url": "https://www.ucdavis.edu/news/aphid-relief-sweet-alyssum",
+     "quote": "attracted so many \"good bugs\" to lettuce fields that the number of aphids was greatly reduced."
+    },
+    {
+     "partner": "Tomato",
+     "benefit": "Lettuce grows in the shade under tomatoes, sharing the same space at the same time.",
+     "evidence": "advice",
+     "source_name": "UMass Amherst Extension, \"Companion Planting in the Vegetable Garden\"",
+     "url": "https://www.umass.edu/agriculture-food-environment/home-lawn-garden/fact-sheets/companion-planting-in-vegetable-garden",
+     "quote": "lettuce under tomatoes or eggplant"
+    },
+    {
+     "partner": "Carrot",
+     "benefit": "Shallow-rooted lettuce pairs with deep-rooted carrots, so roots compete less.",
+     "evidence": "advice",
+     "source_name": "WSU Extension EM128E, \"Gardening with Companion Plants\" (Linda Chalker-Scott, 2023)",
+     "url": "https://pubs.extension.wsu.edu/?p=11537",
+     "quote": "Intersperse large taproot vegetables like carrots and radishes with those whose root systems are shallow and widespread, like corn, onions, and lettuces."
+    },
+    {
+     "partner": "Radish",
+     "benefit": "Listed as a compatible companion in the UC Master Gardener chart; the chart gives no reason.",
+     "evidence": "chart",
+     "source_name": "UC Master Gardeners of San Diego County (UC ANR), \"Companion Planting Chart\" (from UC Davis Edible Landscaping Handbook / ATTRA)",
+     "url": "https://ucanr.edu/site/uc-master-gardener-program-san-diego-county/article/companion-planting-chart",
+     "quote": "Lettuce Carrot, radish, strawberry, cucumber"
+    },
+    {
+     "partner": "Cucumber",
+     "benefit": "Listed as a compatible companion in the UC Master Gardener chart; the chart gives no reason.",
+     "evidence": "chart",
+     "source_name": "UC Master Gardeners of San Diego County (UC ANR), \"Companion Planting Chart\" (from UC Davis Edible Landscaping Handbook / ATTRA)",
+     "url": "https://ucanr.edu/site/uc-master-gardener-program-san-diego-county/article/companion-planting-chart",
+     "quote": "Lettuce Carrot, radish, strawberry, cucumber"
+    },
+    {
+     "partner": "Onion",
+     "benefit": "Listed as a compatible companion in the UC Master Gardener chart; the chart gives no reason.",
+     "evidence": "chart",
+     "source_name": "UC Master Gardeners of San Diego County (UC ANR), \"Companion Planting Chart\" (from UC Davis Edible Landscaping Handbook / ATTRA)",
+     "url": "https://ucanr.edu/site/uc-master-gardener-program-san-diego-county/article/companion-planting-chart",
+     "quote": "Onion family Beets, carrot, lettuce, cabbage family, summer savory"
+    }
+   ],
+   "avoid": [],
+   "claim": []
+  },
+  "bush-beans": {
+   "good": [
+    {
+     "partner": "Cucumber",
+     "benefit": "Listed as a compatible companion in the UC Master Gardener chart; the chart gives no reason.",
+     "evidence": "chart",
+     "source_name": "UC Master Gardeners of San Diego County (UC ANR), \"Companion Planting Chart\" (from UC Davis Edible Landscaping Handbook / ATTRA)",
+     "url": "https://ucanr.edu/site/uc-master-gardener-program-san-diego-county/article/companion-planting-chart",
+     "quote": "Beans, bush Irish potato, cucumber, corn, strawberry, celery, summer savory"
+    },
+    {
+     "partner": "Corn",
+     "benefit": "Listed as a compatible companion in the UC Master Gardener chart; the chart gives no reason.",
+     "evidence": "chart",
+     "source_name": "UC Master Gardeners of San Diego County (UC ANR), \"Companion Planting Chart\" (from UC Davis Edible Landscaping Handbook / ATTRA)",
+     "url": "https://ucanr.edu/site/uc-master-gardener-program-san-diego-county/article/companion-planting-chart",
+     "quote": "Beans, bush Irish potato, cucumber, corn, strawberry, celery, summer savory"
+    },
+    {
+     "partner": "Strawberry",
+     "benefit": "Listed as a compatible companion in the UC Master Gardener chart; the chart gives no reason.",
+     "evidence": "chart",
+     "source_name": "UC Master Gardeners of San Diego County (UC ANR), \"Companion Planting Chart\" (from UC Davis Edible Landscaping Handbook / ATTRA)",
+     "url": "https://ucanr.edu/site/uc-master-gardener-program-san-diego-county/article/companion-planting-chart",
+     "quote": "Beans, bush Irish potato, cucumber, corn, strawberry, celery, summer savory"
+    },
+    {
+     "partner": "Celery",
+     "benefit": "Listed as a compatible companion in the UC Master Gardener chart; the chart gives no reason.",
+     "evidence": "chart",
+     "source_name": "UC Master Gardeners of San Diego County (UC ANR), \"Companion Planting Chart\" (from UC Davis Edible Landscaping Handbook / ATTRA)",
+     "url": "https://ucanr.edu/site/uc-master-gardener-program-san-diego-county/article/companion-planting-chart",
+     "quote": "Beans, bush Irish potato, cucumber, corn, strawberry, celery, summer savory"
+    }
+   ],
+   "avoid": [
+    {
+     "partner": "Onion family (onion, garlic)",
+     "benefit": "Listed as incompatible in the UC Master Gardener chart; the chart gives no reason.",
+     "evidence": "chart",
+     "source_name": "UC Master Gardeners of San Diego County (UC ANR), \"Companion Planting Chart\" (from UC Davis Edible Landscaping Handbook / ATTRA)",
+     "url": "https://ucanr.edu/site/uc-master-gardener-program-san-diego-county/article/companion-planting-chart",
+     "quote": "Beans Most vegetables and herbs Onion, garlic, gladiolus"
+    },
+    {
+     "partner": "Gladiolus",
+     "benefit": "Listed as incompatible in the UC Master Gardener chart; the chart gives no reason.",
+     "evidence": "chart",
+     "source_name": "UC Master Gardeners of San Diego County (UC ANR), \"Companion Planting Chart\" (from UC Davis Edible Landscaping Handbook / ATTRA)",
+     "url": "https://ucanr.edu/site/uc-master-gardener-program-san-diego-county/article/companion-planting-chart",
+     "quote": "Beans Most vegetables and herbs Onion, garlic, gladiolus"
+    }
+   ],
+   "claim": [
+    {
+     "partner": "Neighbouring plants (nitrogen claim)",
+     "benefit": "Common claim: beans feed nitrogen to the plants next to them. WSU says they enrich soil microbes but do not feed neighbours directly.",
+     "evidence": "unproven",
+     "source_name": "WSU Extension EM128E, \"Gardening with Companion Plants\" (Linda Chalker-Scott, 2023)",
+     "url": "https://pubs.extension.wsu.edu/?p=11537",
+     "quote": "they do not deliberately provide nitrogen to other plant species"
+    }
+   ]
+  },
+  "peas": {
+   "good": [
+    {
+     "partner": "Carrot",
+     "benefit": "Listed as a compatible companion in the UC Master Gardener chart; the chart gives no reason.",
+     "evidence": "chart",
+     "source_name": "UC Master Gardeners of San Diego County (UC ANR), \"Companion Planting Chart\" (from UC Davis Edible Landscaping Handbook / ATTRA)",
+     "url": "https://ucanr.edu/site/uc-master-gardener-program-san-diego-county/article/companion-planting-chart",
+     "quote": "Peas, English Carrots, radish, turnips, cucumber, corn, beans"
+    },
+    {
+     "partner": "Radish",
+     "benefit": "Listed as a compatible companion in the UC Master Gardener chart; the chart gives no reason.",
+     "evidence": "chart",
+     "source_name": "UC Master Gardeners of San Diego County (UC ANR), \"Companion Planting Chart\" (from UC Davis Edible Landscaping Handbook / ATTRA)",
+     "url": "https://ucanr.edu/site/uc-master-gardener-program-san-diego-county/article/companion-planting-chart",
+     "quote": "Peas, English Carrots, radish, turnips, cucumber, corn, beans"
+    },
+    {
+     "partner": "Cucumber",
+     "benefit": "Listed as a compatible companion in the UC Master Gardener chart; the chart gives no reason.",
+     "evidence": "chart",
+     "source_name": "UC Master Gardeners of San Diego County (UC ANR), \"Companion Planting Chart\" (from UC Davis Edible Landscaping Handbook / ATTRA)",
+     "url": "https://ucanr.edu/site/uc-master-gardener-program-san-diego-county/article/companion-planting-chart",
+     "quote": "Peas, English Carrots, radish, turnips, cucumber, corn, beans"
+    },
+    {
+     "partner": "Corn",
+     "benefit": "Listed as a compatible companion in the UC Master Gardener chart; the chart gives no reason.",
+     "evidence": "chart",
+     "source_name": "UC Master Gardeners of San Diego County (UC ANR), \"Companion Planting Chart\" (from UC Davis Edible Landscaping Handbook / ATTRA)",
+     "url": "https://ucanr.edu/site/uc-master-gardener-program-san-diego-county/article/companion-planting-chart",
+     "quote": "Peas, English Carrots, radish, turnips, cucumber, corn, beans"
+    }
+   ],
+   "avoid": [
+    {
+     "partner": "Onion family (onion, garlic)",
+     "benefit": "Listed as incompatible in the UC Master Gardener chart; the chart gives no reason.",
+     "evidence": "chart",
+     "source_name": "UC Master Gardeners of San Diego County (UC ANR), \"Companion Planting Chart\" (from UC Davis Edible Landscaping Handbook / ATTRA)",
+     "url": "https://ucanr.edu/site/uc-master-gardener-program-san-diego-county/article/companion-planting-chart",
+     "quote": "Onion family, gladiolus, Irish potato"
+    },
+    {
+     "partner": "Potato",
+     "benefit": "Listed as incompatible in the UC Master Gardener chart; the chart gives no reason.",
+     "evidence": "chart",
+     "source_name": "UC Master Gardeners of San Diego County (UC ANR), \"Companion Planting Chart\" (from UC Davis Edible Landscaping Handbook / ATTRA)",
+     "url": "https://ucanr.edu/site/uc-master-gardener-program-san-diego-county/article/companion-planting-chart",
+     "quote": "Onion family, gladiolus, Irish potato"
+    }
+   ],
+   "claim": [
+    {
+     "partner": "Neighbouring plants (nitrogen claim)",
+     "benefit": "Common claim: peas feed nitrogen to neighbouring plants. WSU says nitrogen-fixers enrich the soil but do not feed neighbours directly.",
+     "evidence": "unproven",
+     "source_name": "WSU Extension EM128E, \"Gardening with Companion Plants\" (Linda Chalker-Scott, 2023)",
+     "url": "https://pubs.extension.wsu.edu/?p=11537",
+     "quote": "Nitrogen-fixing species enrich the soil by improving its microbiome; they do not deliberately provide nitrogen to other plant species"
+    }
+   ]
+  },
+  "carrot": {
+   "good": [
+    {
+     "partner": "Onion",
+     "benefit": "Carrots mixed with young onions had less carrot fly damage than carrots grown alone; the effect faded once onions bulbed.",
+     "evidence": "tested",
+     "source_name": "Uvah & Coaker 1984, Entomologia Experimentalis et Applicata 36:159-167 (abstract, FAO AGRIS)",
+     "url": "https://agris.fao.org/search/en/records/65deb2ea0f3e94b9e5d08c14",
+     "quote": "Mixed cropping carrots with onions reduced attacks by carrot fly, Psila rosae Fab., on carrots"
+    },
+    {
+     "partner": "Radish",
+     "benefit": "Fast radishes are pulled before slow carrots need the space.",
+     "evidence": "advice",
+     "source_name": "University of Minnesota Extension, \"Companion planting in home gardens\"",
+     "url": "https://extension.umn.edu/planting-and-growing-guides/companion-planting-home-gardens",
+     "quote": "Planting radishes and carrots side by side is a great example of space-saving in the garden."
+    },
+    {
+     "partner": "Lettuce",
+     "benefit": "Deep carrot taproots pair with shallow lettuce roots, so they compete less.",
+     "evidence": "advice",
+     "source_name": "WSU Extension EM128E, \"Gardening with Companion Plants\" (Linda Chalker-Scott, 2023)",
+     "url": "https://pubs.extension.wsu.edu/?p=11537",
+     "quote": "Intersperse large taproot vegetables like carrots and radishes with those whose root systems are shallow and widespread, like corn, onions, and lettuces."
+    },
+    {
+     "partner": "Tomato",
+     "benefit": "Tall tomato plants shade carrots growing beneath them.",
+     "evidence": "advice",
+     "source_name": "University of Arizona Cooperative Extension, \"The Art of Companion Planting\" (2023)",
+     "url": "https://extension.arizona.edu/sites/extension.arizona.edu/files/attachment/CompanionPlantingApr2023.pdf",
+     "quote": "Larger/taller plants offer shade for smaller plants growing under them (tomatoes with carrots)"
+    },
+    {
+     "partner": "Peas",
+     "benefit": "Listed as a compatible companion in the UC Master Gardener chart; the chart gives no reason.",
+     "evidence": "chart",
+     "source_name": "UC Master Gardeners of San Diego County (UC ANR), \"Companion Planting Chart\" (from UC Davis Edible Landscaping Handbook / ATTRA)",
+     "url": "https://ucanr.edu/site/uc-master-gardener-program-san-diego-county/article/companion-planting-chart",
+     "quote": "Carrots English peas, lettuce, rosemary, onion family, sage, tomato"
+    }
+   ],
+   "avoid": [
+    {
+     "partner": "Dill",
+     "benefit": "Listed as incompatible in the UC Master Gardener chart; the chart gives no reason.",
+     "evidence": "chart",
+     "source_name": "UC Master Gardeners of San Diego County (UC ANR), \"Companion Planting Chart\" (from UC Davis Edible Landscaping Handbook / ATTRA)",
+     "url": "https://ucanr.edu/site/uc-master-gardener-program-san-diego-county/article/companion-planting-chart",
+     "quote": "Carrots English peas, lettuce, rosemary, onion family, sage, tomato Dill"
+    }
+   ],
+   "claim": [
+    {
+     "partner": "French marigold",
+     "benefit": "Common claim: marigolds protect carrots from carrot fly. In a field study, mixing in French marigold was ineffective.",
+     "evidence": "unproven",
+     "source_name": "Uvah & Coaker 1984, Entomologia Experimentalis et Applicata 36:159-167 (abstract, FAO AGRIS)",
+     "url": "https://agris.fao.org/search/en/records/65deb2ea0f3e94b9e5d08c14",
+     "quote": "Mixed cropping with the French marigold, Tagetes patula L. was ineffective."
+    },
+    {
+     "partner": "Rosemary or sage",
+     "benefit": "Common claim: strong-smelling herbs repel carrot fly. WSU says field research has not borne out repellence by aromatic plants, even though some charts (the UC chart among them) still list them as carrot companions.",
+     "evidence": "unproven",
+     "source_name": "WSU Extension EM128E, \"Gardening with Companion Plants\" (Linda Chalker-Scott, 2023)",
+     "url": "https://pubs.extension.wsu.edu/?p=11537",
+     "quote": "field research has not borne out this belief for mint or any other aromatic species"
+    }
+   ]
+  },
+  "onion": {
+   "good": [
+    {
+     "partner": "Carrot",
+     "benefit": "Onions mixed with carrots had fewer onion thrips than onions grown alone.",
+     "evidence": "tested",
+     "source_name": "Uvah & Coaker 1984, Entomologia Experimentalis et Applicata 36:159-167 (abstract, FAO AGRIS)",
+     "url": "https://agris.fao.org/search/en/records/65deb2ea0f3e94b9e5d08c14",
+     "quote": "on carrots and Thrips tabaci Lind, on onions, compared with those on carrots and onions in monoculture"
+    },
+    {
+     "partner": "Cabbage family (cabbage, kale)",
+     "benefit": "Planted with cabbage, onions reduced cabbage looper and imported cabbageworm on the cabbage. The help goes to the cabbage, not the onion.",
+     "evidence": "tested",
+     "source_name": "University of Minnesota Extension, \"Companion planting in home gardens\"",
+     "url": "https://extension.umn.edu/planting-and-growing-guides/companion-planting-home-gardens",
+     "quote": "Marigold, onion and nasturtium helped to reduce these two cabbage worms in cabbage."
+    },
+    {
+     "partner": "Beets",
+     "benefit": "Listed as a compatible companion in the UC Master Gardener chart; the chart gives no reason.",
+     "evidence": "chart",
+     "source_name": "UC Master Gardeners of San Diego County (UC ANR), \"Companion Planting Chart\" (from UC Davis Edible Landscaping Handbook / ATTRA)",
+     "url": "https://ucanr.edu/site/uc-master-gardener-program-san-diego-county/article/companion-planting-chart",
+     "quote": "Onion family Beets, carrot, lettuce, cabbage family, summer savory"
+    },
+    {
+     "partner": "Lettuce",
+     "benefit": "Listed as a compatible companion in the UC Master Gardener chart; the chart gives no reason.",
+     "evidence": "chart",
+     "source_name": "UC Master Gardeners of San Diego County (UC ANR), \"Companion Planting Chart\" (from UC Davis Edible Landscaping Handbook / ATTRA)",
+     "url": "https://ucanr.edu/site/uc-master-gardener-program-san-diego-county/article/companion-planting-chart",
+     "quote": "Onion family Beets, carrot, lettuce, cabbage family, summer savory"
+    }
+   ],
+   "avoid": [
+    {
+     "partner": "Bush beans",
+     "benefit": "Listed as incompatible in the UC Master Gardener chart; the chart gives no reason.",
+     "evidence": "chart",
+     "source_name": "UC Master Gardeners of San Diego County (UC ANR), \"Companion Planting Chart\" (from UC Davis Edible Landscaping Handbook / ATTRA)",
+     "url": "https://ucanr.edu/site/uc-master-gardener-program-san-diego-county/article/companion-planting-chart",
+     "quote": "Onion family Beets, carrot, lettuce, cabbage family, summer savory Beans, English peas"
+    },
+    {
+     "partner": "Peas",
+     "benefit": "Listed as incompatible in the UC Master Gardener chart; the chart gives no reason.",
+     "evidence": "chart",
+     "source_name": "UC Master Gardeners of San Diego County (UC ANR), \"Companion Planting Chart\" (from UC Davis Edible Landscaping Handbook / ATTRA)",
+     "url": "https://ucanr.edu/site/uc-master-gardener-program-san-diego-county/article/companion-planting-chart",
+     "quote": "Onion family Beets, carrot, lettuce, cabbage family, summer savory Beans, English peas"
+    }
+   ],
+   "claim": []
+  },
+  "radish": {
+   "good": [
+    {
+     "partner": "Carrot",
+     "benefit": "Fast radishes are harvested before slow carrots need the space.",
+     "evidence": "advice",
+     "source_name": "UMass Amherst Extension, \"Companion Planting in the Vegetable Garden\"",
+     "url": "https://www.umass.edu/agriculture-food-environment/home-lawn-garden/fact-sheets/companion-planting-in-vegetable-garden",
+     "quote": "radish and carrot"
+    },
+    {
+     "partner": "Lettuce",
+     "benefit": "Deep radish roots pair with shallow lettuce roots, so they compete less.",
+     "evidence": "advice",
+     "source_name": "WSU Extension EM128E, \"Gardening with Companion Plants\" (Linda Chalker-Scott, 2023)",
+     "url": "https://pubs.extension.wsu.edu/?p=11537",
+     "quote": "Intersperse large taproot vegetables like carrots and radishes with those whose root systems are shallow and widespread, like corn, onions, and lettuces."
+    },
+    {
+     "partner": "Peas",
+     "benefit": "Listed as a compatible companion in the UC Master Gardener chart; the chart gives no reason.",
+     "evidence": "chart",
+     "source_name": "UC Master Gardeners of San Diego County (UC ANR), \"Companion Planting Chart\" (from UC Davis Edible Landscaping Handbook / ATTRA)",
+     "url": "https://ucanr.edu/site/uc-master-gardener-program-san-diego-county/article/companion-planting-chart",
+     "quote": "Radish English peas, nasturtium, lettuce, cucumber"
+    },
+    {
+     "partner": "Cucumber",
+     "benefit": "Listed as a compatible companion in the UC Master Gardener chart; the chart gives no reason.",
+     "evidence": "chart",
+     "source_name": "UC Master Gardeners of San Diego County (UC ANR), \"Companion Planting Chart\" (from UC Davis Edible Landscaping Handbook / ATTRA)",
+     "url": "https://ucanr.edu/site/uc-master-gardener-program-san-diego-county/article/companion-planting-chart",
+     "quote": "Radish English peas, nasturtium, lettuce, cucumber"
+    },
+    {
+     "partner": "Nasturtium",
+     "benefit": "Listed as a compatible companion in the UC Master Gardener chart; the chart gives no reason.",
+     "evidence": "chart",
+     "source_name": "UC Master Gardeners of San Diego County (UC ANR), \"Companion Planting Chart\" (from UC Davis Edible Landscaping Handbook / ATTRA)",
+     "url": "https://ucanr.edu/site/uc-master-gardener-program-san-diego-county/article/companion-planting-chart",
+     "quote": "Radish English peas, nasturtium, lettuce, cucumber"
+    }
+   ],
+   "avoid": [
+    {
+     "partner": "Hyssop",
+     "benefit": "Listed as incompatible in the UC Master Gardener chart; the chart gives no reason.",
+     "evidence": "chart",
+     "source_name": "UC Master Gardeners of San Diego County (UC ANR), \"Companion Planting Chart\" (from UC Davis Edible Landscaping Handbook / ATTRA)",
+     "url": "https://ucanr.edu/site/uc-master-gardener-program-san-diego-county/article/companion-planting-chart",
+     "quote": "Radish English peas, nasturtium, lettuce, cucumber Hyssop"
+    }
+   ],
+   "claim": []
+  },
+  "spinach": {
+   "good": [
+    {
+     "partner": "Peppers or tomatoes (later crop)",
+     "benefit": "Sow spinach early and set pepper or tomato transplants into the bed as it matures.",
+     "evidence": "advice",
+     "source_name": "University of Minnesota Extension, \"Companion planting in home gardens\"",
+     "url": "https://extension.umn.edu/planting-and-growing-guides/companion-planting-home-gardens",
+     "quote": "planting lettuce, spinach, or basil early in the season, and transplanting peppers or tomatoes into the same bed"
+    },
+    {
+     "partner": "Strawberry",
+     "benefit": "Listed as a compatible companion in the UC Master Gardener chart; the chart gives no reason.",
+     "evidence": "chart",
+     "source_name": "UC Master Gardeners of San Diego County (UC ANR), \"Companion Planting Chart\" (from UC Davis Edible Landscaping Handbook / ATTRA)",
+     "url": "https://ucanr.edu/site/uc-master-gardener-program-san-diego-county/article/companion-planting-chart",
+     "quote": "Spinach Strawberry, fava beans"
+    },
+    {
+     "partner": "Fava beans",
+     "benefit": "Listed as a compatible companion in the UC Master Gardener chart; the chart gives no reason.",
+     "evidence": "chart",
+     "source_name": "UC Master Gardeners of San Diego County (UC ANR), \"Companion Planting Chart\" (from UC Davis Edible Landscaping Handbook / ATTRA)",
+     "url": "https://ucanr.edu/site/uc-master-gardener-program-san-diego-county/article/companion-planting-chart",
+     "quote": "Spinach Strawberry, fava beans"
+    },
+    {
+     "partner": "Kale and cabbage family",
+     "benefit": "Listed as a compatible companion in the UC Master Gardener chart; the chart gives no reason.",
+     "evidence": "chart",
+     "source_name": "UC Master Gardeners of San Diego County (UC ANR), \"Companion Planting Chart\" (from UC Davis Edible Landscaping Handbook / ATTRA)",
+     "url": "https://ucanr.edu/site/uc-master-gardener-program-san-diego-county/article/companion-planting-chart",
+     "quote": "Cabbage family Aromatic herbs, celery, beets, onion family, chamomile, spinach, chard"
+    }
+   ],
+   "avoid": [],
+   "claim": []
+  },
+  "kale": {
+   "good": [
+    {
+     "partner": "Mustard, arugula or napa cabbage (trap crop)",
+     "benefit": "Flea beetles prefer these spicier greens, so a border of them pulls beetles off kale. UMN says several trap species together work better than one.",
+     "evidence": "tested",
+     "source_name": "University of Minnesota Extension, \"Companion planting in home gardens\"",
+     "url": "https://extension.umn.edu/planting-and-growing-guides/companion-planting-home-gardens",
+     "quote": "Arugula, mustard, rapeseed and napa cabbage can all be effective trap crops."
+    },
+    {
+     "partner": "Onion",
+     "benefit": "Onion planted with broccoli and cabbage reduced cabbage looper and imported cabbageworm in Iowa studies. Kale itself was not tested.",
+     "evidence": "tested",
+     "source_name": "University of Minnesota Extension, \"Companion planting in home gardens\"",
+     "url": "https://extension.umn.edu/planting-and-growing-guides/companion-planting-home-gardens",
+     "quote": "In an Iowa study, thyme, onion and nasturtium helped to reduce cabbage looper and imported cabbageworm damage in broccoli."
+    },
+    {
+     "partner": "Thyme",
+     "benefit": "Thyme planted with broccoli reduced cabbage looper and cabbageworm damage in an Iowa study. Kale itself was not tested.",
+     "evidence": "tested",
+     "source_name": "University of Minnesota Extension, \"Companion planting in home gardens\"",
+     "url": "https://extension.umn.edu/planting-and-growing-guides/companion-planting-home-gardens",
+     "quote": "In an Iowa study, thyme, onion and nasturtium helped to reduce cabbage looper and imported cabbageworm damage in broccoli."
+    },
+    {
+     "partner": "Nasturtium",
+     "benefit": "Marigold, nasturtium and onion together reduced looper and cabbageworm in cabbage. Nasturtium alone and kale were not tested.",
+     "evidence": "tested",
+     "source_name": "Mississippi State University Extension, \"Companion Planting: Myth or Truth?\"",
+     "url": "https://extension.msstate.edu/blogs/extension-for-real-life/companion-planting-myth-or-truth",
+     "quote": "Another study showed marigold, nasturtium, and onion helped reduce populations of cabbage looper and imported cabbageworm in cabbage."
+    },
+    {
+     "partner": "Several kale varieties",
+     "benefit": "Mixing four broccoli varieties lowered aphid numbers in a University of California trial: the more varieties, the fewer aphids. Kale was not tested.",
+     "evidence": "tested",
+     "source_name": "UMass Amherst Extension, \"Companion Planting in the Vegetable Garden\"",
+     "url": "https://www.umass.edu/agriculture-food-environment/home-lawn-garden/fact-sheets/companion-planting-in-vegetable-garden",
+     "quote": "As varietal diversity in test plots increased, aphid infestation decreased."
+    },
+    {
+     "partner": "Beets",
+     "benefit": "Listed as a compatible companion in the UC Master Gardener chart; the chart gives no reason.",
+     "evidence": "chart",
+     "source_name": "UC Master Gardeners of San Diego County (UC ANR), \"Companion Planting Chart\" (from UC Davis Edible Landscaping Handbook / ATTRA)",
+     "url": "https://ucanr.edu/site/uc-master-gardener-program-san-diego-county/article/companion-planting-chart",
+     "quote": "Cabbage family Aromatic herbs, celery, beets, onion family, chamomile, spinach, chard"
+    }
+   ],
+   "avoid": [
+    {
+     "partner": "Tomato",
+     "benefit": "Listed as incompatible in the UC Master Gardener chart; the chart gives no reason.",
+     "evidence": "chart",
+     "source_name": "UC Master Gardeners of San Diego County (UC ANR), \"Companion Planting Chart\" (from UC Davis Edible Landscaping Handbook / ATTRA)",
+     "url": "https://ucanr.edu/site/uc-master-gardener-program-san-diego-county/article/companion-planting-chart",
+     "quote": "Dill, strawberry, pole beans, tomato"
+    },
+    {
+     "partner": "Strawberry",
+     "benefit": "Listed as incompatible in the UC Master Gardener chart; the chart gives no reason.",
+     "evidence": "chart",
+     "source_name": "UC Master Gardeners of San Diego County (UC ANR), \"Companion Planting Chart\" (from UC Davis Edible Landscaping Handbook / ATTRA)",
+     "url": "https://ucanr.edu/site/uc-master-gardener-program-san-diego-county/article/companion-planting-chart",
+     "quote": "Dill, strawberry, pole beans, tomato"
+    },
+    {
+     "partner": "Dill",
+     "benefit": "Listed as incompatible in the UC Master Gardener chart; the chart gives no reason.",
+     "evidence": "chart",
+     "source_name": "UC Master Gardeners of San Diego County (UC ANR), \"Companion Planting Chart\" (from UC Davis Edible Landscaping Handbook / ATTRA)",
+     "url": "https://ucanr.edu/site/uc-master-gardener-program-san-diego-county/article/companion-planting-chart",
+     "quote": "Dill, strawberry, pole beans, tomato"
+    },
+    {
+     "partner": "Pole beans",
+     "benefit": "Listed as incompatible in the UC Master Gardener chart; the chart gives no reason.",
+     "evidence": "chart",
+     "source_name": "UC Master Gardeners of San Diego County (UC ANR), \"Companion Planting Chart\" (from UC Davis Edible Landscaping Handbook / ATTRA)",
+     "url": "https://ucanr.edu/site/uc-master-gardener-program-san-diego-county/article/companion-planting-chart",
+     "quote": "Dill, strawberry, pole beans, tomato"
+    }
+   ],
+   "claim": [
+    {
+     "partner": "Mint",
+     "benefit": "Common claim: mint repels cabbage pests. WSU says field research has not borne out repellence by mint or other aromatic plants.",
+     "evidence": "unproven",
+     "source_name": "WSU Extension EM128E, \"Gardening with Companion Plants\" (Linda Chalker-Scott, 2023)",
+     "url": "https://pubs.extension.wsu.edu/?p=11537",
+     "quote": "field research has not borne out this belief for mint or any other aromatic species"
+    },
+    {
+     "partner": "Marigolds or green onions (for flea beetles)",
+     "benefit": "Common claim: they repel flea beetles. UMN says there is little research to support this and some contradicts it.",
+     "evidence": "unproven",
+     "source_name": "University of Minnesota Extension, \"Companion planting in home gardens\"",
+     "url": "https://extension.umn.edu/planting-and-growing-guides/companion-planting-home-gardens",
+     "quote": "there is little research to support this and some contradict it"
+    }
+   ]
+  }
+ }
+}

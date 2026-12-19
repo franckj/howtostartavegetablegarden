@@ -1,0 +1,125 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import AnswerBox from '@/components/AnswerBox.astro';
+import Faq from '@/components/Faq.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import NextSteps from '@/components/NextSteps.astro';
+import {
+  companionPages, EVIDENCE_LABEL, EVIDENCE_HELP, generalSources, inProse, type Pairing,
+} from '@/lib/companions';
+import { GUIDE_LINKS, faqSchema, breadcrumbSchema, humanDate } from '@/lib/site';
+import { lastChanged } from '@/lib/updated';
+
+const path = '/companion-planting/';
+const dateModified = lastChanged(
+  ['src/pages/companion-planting/index.astro', 'src/data/companions.json', 'src/lib/companions.ts'],
+  '2026-12-19'
+);
+
+const all = companionPages.flatMap((p) => [...p.good, ...p.avoid, ...p.claim]);
+const count = (e: string) => all.filter((x) => x.evidence === e).length;
+const testedPairs = companionPages.flatMap((p) =>
+  p.good.filter((x) => x.evidence === 'tested').map((x) => ({ page: p, x }))
+);
+
+const cell = (xs: Pairing[]) =>
+  xs.length ? xs.map((x) => `${inProse(x.partner)}${x.evidence === 'tested' ? ' *' : ''}`).join(', ') : '-';
+
+const faqs = [
+  {
+    q: 'Does companion planting work?',
+    a: `Some of it. Of the ${all.length} pairings on this site, ${count('tested')} have a field or greenhouse study behind them, ${count('advice')} rest on a practical reason an extension service gives (shade, root depth, timing, shared disease), ${count('chart')} appear only on a companion chart with no reason, and ${count('unproven')} are common claims that university sources say are not supported. Washington State University Extension: "${generalSources[0].quote}"`,
+  },
+  {
+    q: 'Which companion plants have the best evidence?',
+    a: 'Flowers that feed pest predators (sweet alyssum near lettuce and squash), trap crops that pull pests off the main crop (Blue Hubbard squash for cucumber beetles, spicy mustards for flea beetles on kale), carrots and onions grown together against carrot fly and onion thrips, and basil with marigolds against thrips on tomatoes.',
+  },
+  {
+    q: 'What vegetables should not be planted together?',
+    a: 'The best-supported warnings: keep tomatoes and potatoes apart (late blight infects both and overwinters on potato tubers), and keep tomatoes and peppers away from sweet corn once it silks (corn earworm moths move from the browning silks to lay eggs on them). Most other "bad neighbour" lines come from charts that give no reason.',
+  },
+];
+
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Companion planting', path },
+];
+const next = [GUIDE_LINKS.find((g) => g.href === '/planting-calendar/')!, GUIDE_LINKS.find((g) => g.href === '/easiest-vegetables-for-beginners/')!, GUIDE_LINKS.find((g) => g.href === '/raised-beds-vs-containers-vs-in-ground/')!];
+---
+
+<BaseLayout
+  title="Companion Planting Chart for 12 Vegetables: What Grows Well Together"
+  description="Companion planting chart for tomatoes, peppers, cucumbers, zucchini, lettuce, beans, peas, carrots, onions, radishes, spinach and kale, with the evidence behind every pairing and its source."
+  {path}
+  {dateModified}
+  schema={[faqSchema(faqs), breadcrumbSchema(crumbs)]}
+>
+  <Breadcrumbs items={crumbs} />
+
+  <div class="wrap page-head prose">
+    <p class="eyebrow">Companion planting</p>
+    <h1>Companion planting chart: what grows well together</h1>
+    <p class="updated">Last updated {humanDate(dateModified)}</p>
+  </div>
+
+  <div class="wrap prose">
+    <AnswerBox>
+      <p>
+        The pairings with real evidence behind them are few: flowers that feed pest predators,
+        trap crops that pull pests away, and a handful of tested mixes such as carrots with
+        onions. Most of what companion charts list has no tested reason, so the chart below marks
+        every pairing by its evidence and links its source.
+      </p>
+    </AnswerBox>
+
+    <h2 id="chart">Companion planting chart for 12 vegetables</h2>
+    <p>An asterisk (*) marks a pairing a study tested. Click a crop for the reasons and sources.</p>
+    <div class="table-wrap">
+      <table class="companions">
+        <thead>
+          <tr><th scope="col">Crop</th><th scope="col">Grows well with</th><th scope="col">Keep away from</th></tr>
+        </thead>
+        <tbody>
+          {companionPages.map((p) => (
+            <tr>
+              <th scope="row"><a href={p.path}>{p.crop.name}</a></th>
+              <td>{cell(p.good)}</td>
+              <td>{cell(p.avoid)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="tested">The pairings a study tested</h2>
+    <ul>
+      {testedPairs.map(({ page, x }) => (
+        <li><a href={page.path}>{page.crop.name}</a> with {inProse(x.partner)}: {x.benefit} <a class="src" href={x.url} rel="noopener">Source</a></li>
+      ))}
+    </ul>
+
+    <h2 id="evidence">How to read the evidence labels</h2>
+    <dl class="ev-help">
+      {(['tested', 'advice', 'chart', 'unproven'] as const).map((e) => (
+        <>
+          <dt><span class={`ev ev--${e}`}>{EVIDENCE_LABEL[e]}</span></dt>
+          <dd>{EVIDENCE_HELP[e]}</dd>
+        </>
+      ))}
+    </dl>
+
+    <h2 id="by-crop">Companion plants by crop</h2>
+    <ul class="crop-links">
+      {companionPages.map((p) => <li><a href={p.path}>{p.one} companion plants</a></li>)}
+    </ul>
+
+    <Faq {faqs} />
+
+    <h2 id="sources">What university sources say about companion planting</h2>
+    <ul class="sources">
+      {generalSources.map((s) => <li><a href={s.url} rel="noopener">{s.name}</a>: "{s.quote}"</li>)}
+    </ul>
+
+    <NextSteps links={next} heading="Keep going" />
+  </div>
+</BaseLayout>

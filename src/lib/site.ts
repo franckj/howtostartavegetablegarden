@@ -38,6 +38,11 @@ export const GUIDE_LINKS = [
     blurb: 'What you actually need, the timeline that works, and how to harden off.',
   },
   {
+    href: '/companion-planting/',
+    title: 'Companion planting chart',
+    blurb: 'What to grow together and what to keep apart, with the evidence behind each pairing.',
+  },
+  {
     href: '/planting-calendar/',
     title: 'Planting calendar by USDA zone',
     blurb: 'Pick your zone and month to see what to sow, start indoors or transplant.',

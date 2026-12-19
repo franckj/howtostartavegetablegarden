@@ -374,6 +374,7 @@ const imageSchema = {
               <tr>
                 <th scope="row">
                   {r.crop.name}
+                  <a class="row-sub" href={`/companion-planting/${r.crop.slug}/`}>Companions</a>
                 </th>
                 <td>{r.indoors ?? '-'}</td>
                 <td style="white-space:normal">{r.outdoors}</td>

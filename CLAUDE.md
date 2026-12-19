@@ -323,6 +323,23 @@ Kept: easiest vegetables (already a ranked list with its basis and a table), rai
 containers vs in-ground (verdict first, side-by-side table), glossary (A to Z glossary is what
 ranks), resources (a local-help hub by design; see the research file for the tool-list proposal).
 
+## Companion planting pages (built 2026-12-19, plan: ops `strategy/2026-12-19-howtostartavegetablegarden-plan.md`)
+
+13 pages: hub `/companion-planting/` (chart for the 12 crops, the tested pairings, evidence labels, general sources) and
+`/companion-planting/<crop-slug>/` for each crop in `crops.json` (`src/pages/companion-planting/`).
+- **Data: `src/data/companions.json` only** (hard rule 1 applies): per crop `good`, `avoid`, `claim`; every line has
+  `source_name`, `url` and a `quote`, and the build throws on a line without them (`src/lib/companions.ts`).
+  Built from `research/companions-2026-12-19-pass1.json` with the fixes of the separate check
+  `research/companions-2026-12-19-check.json` (73 confirmed, 14 narrowed, 1 label changed, $0).
+- **Evidence labels:** `tested` (field or greenhouse study; lines say when the host crop differs, e.g. kale lines from
+  broccoli/cabbage trials), `advice` (extension gives a practical reason), `chart` (only on the UC Master Gardener San
+  Diego chart, an ATTRA reprint with no reasons), `unproven` (common claim a university source says is not supported;
+  rendered in its own section, never in the "plant with" table). Tables sort tested > advice > chart.
+- The short answer, FAQs and llms.txt lines are generated from the data, so they cannot disagree with the tables.
+- Each crop page carries that crop's planting windows for zones 3-10 (`cropRowsForZone`) linking to the zone pages;
+  the zone pages' crop table links back ("Companions" under each crop name). Hub is in `GUIDE_LINKS`.
+- Page type: "X companion plants" ranks lists with a best/worst table; answer box + tables first.
+
 ## Google site name and favicon
 
 Google's site-name line comes from, in priority order: `WebSite` structured data `name`,
@@ -384,12 +401,12 @@ Do not paper over it with inline `style=` on the `th` (v1 did, in five files; re
 7. **The site never mentions AI, Claude, or how pages are produced.** Credibility comes from
    named sources, visible corrections, and the named editor — nothing else. (Franck, 2026-09-14.)
 
-## Routes (20)
+## Routes (33)
 
 `/` · `/planting-calendar/` · `/planting-calendar/zone-3/` … `zone-10/` ·
 `/easiest-vegetables-for-beginners/` · `/raised-beds-vs-containers-vs-in-ground/` ·
 `/starting-seeds-indoors/` · `/glossary/` · `/resources/` · `/about/` · `/contact/` ·
-`/privacy-policy/` · `/terms-of-service/` · `/404.html` · `/llms.txt`
+`/privacy-policy/` · `/terms-of-service/` · `/companion-planting/` + 12 crop pages · `/404.html` · `/llms.txt`
 
 Build-time assets (not pages, not in the sitemap as URLs): `/img/planting-calendar/zone-N.png`,
 `zone-N-og.png`, `zone-N.json` for N = 3…10. The PNGs are listed as `<image:image>` entries on
@@ -481,12 +498,8 @@ setting is the cause, not the code: dashboard -> zone -> Scrape Shield -> Email 
 Obfuscation. It also hid the contact address from crawlers and AI, working against the
 contact/E-E-A-T signal the About and Contact pages exist to give.
 
-**www is not redirected to apex.** Both hostnames serve 200 with identical content; the
-canonical tag on every page points at the apex, which Google honours, so this is safe but not
-ideal. The clean fix is one Cloudflare Redirect Rule (dashboard: Rules -> Redirect Rules,
-hostname eq `www.howtostartavegetablegarden.com` -> 301 to apex, preserve path). Deliberately
-NOT done with a Pages `functions/_middleware.ts`, which would put a Worker in front of every
-request on an otherwise fully static site.
+**www redirects to apex** (301) in `functions/_middleware.js`, which also sends the pages.dev
+copy to the apex and, since 2026-12-19, logs each page request to the events counter (see Analytics).
 
 **Confirm:** the terms page states governing law is France, inferred from Franck being the
 Paris-based operator. Change `src/content/pages/terms-of-service.md` if that is wrong.

@@ -62,7 +62,7 @@ ${zones
 ## When to plant
 
 ${whenPages
-  .map((p) => `- [When to plant ${p.many}](${SITE.origin}${p.path}): ${p.columns.join(' and ').toLowerCase()} dates for zones 3-10 and ${p.cityRows.length} US cities, computed from NOAA 1991-2020 frost normals.`)
+  .map((p) => `- [When to plant ${p.many}](${SITE.origin}${p.path}): ${p.columns.join(' and ').toLowerCase()} dates for zones ${p.zoneSpan} and ${p.cityRows.length} US cities, computed from NOAA 1991-2020 frost normals.`)
   .join('\n')}
 
 ## Companion planting

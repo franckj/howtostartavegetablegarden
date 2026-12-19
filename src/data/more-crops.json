@@ -1,0 +1,294 @@
+{
+  "note": "Crops shown only on the when-to-plant pages, not in the 12-crop calendar. Built 2026-12-19 from research/when-to-plant-extra-crops-2026-12-19-pass1.json with the fixes of the separate check research/when-to-plant-extra-crops-2026-12-19-check.json (91 yes, 10 partly, 0 no, $0). No source states garlic or strawberry timing in weeks from the average frost date: those weeks are our reading of the source's months or wording, named in each rule's note.",
+  "crops": [
+    {
+      "slug": "potato",
+      "name": "Potato",
+      "one": "Potato",
+      "many": "potatoes",
+      "pageSlug": "potatoes",
+      "season": "cool",
+      "daysToHarvest": [
+        90,
+        120
+      ],
+      "spacingIn": "10-12",
+      "rowSpacingIn": "24-36",
+      "depthIn": "seed pieces 3 to 5 inches deep",
+      "minSoilTempF": 45,
+      "sunHours": "8-10 (6 min)",
+      "watchOut": "Hill soil up around the stems as they grow: it keeps the tubers covered so they do not turn green. Do not plant where tomatoes, peppers or eggplant grew in the last 3 to 4 years.",
+      "rules": [
+        {
+          "zones": [
+            3,
+            8
+          ],
+          "actions": [
+            {
+              "method": "direct",
+              "weeks": [
+                -2,
+                -1
+              ],
+              "label": "Plant seed potatoes"
+            }
+          ],
+          "note": "1 to 2 weeks before the last frost is inside every source's range. Other extension calendars allow an earlier start: Virginia's begins 4 to 7 weeks before its own last-frost dates, NC State's central North Carolina calendar about 6 weeks before.",
+          "source_name": "UNH Extension, When to plant your vegetable garden",
+          "url": "https://extension.unh.edu/resource/growing-vegetables-when-plant-your-vegetable-garden-fact-sheet",
+          "quote": "Plant seed potatoes in garden 1-2 weeks before last frost"
+        }
+      ],
+      "noRuleNote": "None of the extension sources we checked gives potato timing for zones 9 and 10, so we show no dates there.",
+      "harvestNote": null,
+      "sources": [
+        {
+          "name": "UNH Extension, When to plant your vegetable garden",
+          "url": "https://extension.unh.edu/resource/growing-vegetables-when-plant-your-vegetable-garden-fact-sheet",
+          "used_for": "Planting 1 to 2 weeks before the last frost"
+        },
+        {
+          "name": "Virginia Cooperative Extension 426-331",
+          "url": "https://www.pubs.ext.vt.edu/426/426-331/426-331.html",
+          "used_for": "Planting dates for zones 6 to 8, the earlier start"
+        },
+        {
+          "name": "NC State Extension, Central North Carolina planting calendar",
+          "url": "https://content.ces.ncsu.edu/central-north-carolina-planting-calendar-for-annual-vegetables-fruits-and-herbs",
+          "used_for": "Planting dates in central North Carolina, 95 to 120 days to harvest"
+        },
+        {
+          "name": "University of Maryland Extension, Growing potatoes in a home garden",
+          "url": "https://extension.umd.edu/resource/growing-potatoes-home-garden",
+          "used_for": "Soil at least 45°F, row spacing, depth, 90 to 120 days, sun"
+        },
+        {
+          "name": "University of Minnesota Extension, Growing potatoes",
+          "url": "https://extension.umn.edu/vegetables/growing-potatoes",
+          "used_for": "Spacing in the row, depth, hilling, rotation"
+        },
+        {
+          "name": "University of Illinois Extension, Potato",
+          "url": "https://extension.illinois.edu/gardening/potato",
+          "used_for": "Spacing in the row and between rows"
+        }
+      ]
+    },
+    {
+      "slug": "garlic",
+      "name": "Garlic",
+      "one": "Garlic",
+      "many": "garlic",
+      "pageSlug": "garlic",
+      "season": "cool",
+      "daysToHarvest": [
+        180,
+        210
+      ],
+      "spacingIn": "4-6",
+      "rowSpacingIn": "12-24",
+      "depthIn": "cloves 2 to 3 inches deep (1 to 2 inches in California)",
+      "minSoilTempF": null,
+      "sunHours": "8-10 (6 min)",
+      "watchOut": "Plant garlic sold for planting, not supermarket garlic: grocery-store garlic, mostly softneck, does not do well in cold climates such as Minnesota. Where winters are cold, choose hardneck, which is hardier.",
+      "rules": [
+        {
+          "zones": [
+            3,
+            6
+          ],
+          "actions": [
+            {
+              "method": "direct",
+              "weeks": [
+                1,
+                2
+              ],
+              "from": "first",
+              "label": "Plant cloves"
+            }
+          ],
+          "note": "Northern sources (Cornell in New York, Minnesota, Wisconsin) say 1 to 2 weeks after the first killing frost, which is a harder frost than the 32°F average first frost used here, so in a mild fall plant toward the end of the window. The roots should grow before winter, the shoots should not.",
+          "source_name": "Cornell CALS, Plan on garlic this fall",
+          "url": "https://cals.cornell.edu/school-integrative-plant-science/school-sections/horticulture-section/outreach-and-extension/pandemic-vegetable-gardening/pandemic-vegetable-gardening-2020-archive/plan-garlic-fall",
+          "quote": "About one or two weeks after the first killing frost in the fall, it's time to plant."
+        },
+        {
+          "zones": [
+            7,
+            8
+          ],
+          "actions": [
+            {
+              "method": "direct",
+              "weeks": [
+                -4,
+                0
+              ],
+              "from": "first",
+              "label": "Plant cloves"
+            }
+          ],
+          "note": "Virginia Cooperative Extension gives October 1 to 30 in zone 7 and October 15 to November 15 in zone 8: about 4 weeks before to the average first frost. Maryland says mid to late October.",
+          "source_name": "Virginia Cooperative Extension 426-331",
+          "url": "https://www.pubs.ext.vt.edu/426/426-331/426-331.html",
+          "quote": "Garlic | Oct 1-Oct 30"
+        },
+        {
+          "zones": [
+            9,
+            10
+          ],
+          "actions": [
+            {
+              "method": "direct",
+              "weeks": [
+                -8,
+                -2
+              ],
+              "from": "first",
+              "label": "Plant cloves"
+            }
+          ],
+          "note": "UC Master Gardeners in Santa Clara County say mid-October to the end of November, at least two weeks before the first frost. Garlic needs a cold spell to form bulbs: Texas A&M AgriLife's crop guide gives 6 to 8 weeks below 40°F, which some zone 10 winters do not reach.",
+          "source_name": "UC Master Gardeners of Santa Clara County (UC ANR), Garlic",
+          "url": "https://ucanr.edu/site/uc-master-gardeners-santa-clara-county/garlic",
+          "quote": "Garlic is best planted in late fall, at least two weeks before the first frost (mid-October through the end of November)."
+        }
+      ],
+      "harvestNote": "The next summer, about 6 to 7 months after planting: late June to July in the north, mid-June in California. Dig when the lower leaves turn yellow or brown.",
+      "sources": [
+        {
+          "name": "Cornell CALS, Plan on garlic this fall",
+          "url": "https://cals.cornell.edu/school-integrative-plant-science/school-sections/horticulture-section/outreach-and-extension/pandemic-vegetable-gardening/pandemic-vegetable-gardening-2020-archive/plan-garlic-fall",
+          "used_for": "Planting time in the north, depth, spacing"
+        },
+        {
+          "name": "University of Minnesota Extension, Growing garlic in home gardens",
+          "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-garlic",
+          "used_for": "Planting time in the north, depth, harvest, supermarket garlic"
+        },
+        {
+          "name": "University of Wisconsin Extension, Garlic",
+          "url": "https://hort.extension.wisc.edu/articles/garlic-allium-sativum/",
+          "used_for": "Planting time in the north, sun"
+        },
+        {
+          "name": "UNH Extension, Growing garlic in New Hampshire",
+          "url": "https://extension.unh.edu/sites/default/files/migrated_unmanaged_files/Resource006097_Rep8611.pdf",
+          "used_for": "Hardneck for cold winters, harvest timing, depth"
+        },
+        {
+          "name": "Virginia Cooperative Extension 426-331",
+          "url": "https://www.pubs.ext.vt.edu/426/426-331/426-331.html",
+          "used_for": "Planting dates for zones 7 and 8"
+        },
+        {
+          "name": "University of Maryland Extension, Growing garlic in a home garden",
+          "url": "https://extension.umd.edu/resource/growing-garlic-home-garden",
+          "used_for": "Mid to late October planting, sun, spacing"
+        },
+        {
+          "name": "NC State Extension, Central North Carolina planting calendar",
+          "url": "https://content.ces.ncsu.edu/central-north-carolina-planting-calendar-for-annual-vegetables-fruits-and-herbs",
+          "used_for": "180 to 210 days to harvest, spacing"
+        },
+        {
+          "name": "UC Master Gardeners of Santa Clara County, Garlic",
+          "url": "https://ucanr.edu/site/uc-master-gardeners-santa-clara-county/garlic",
+          "used_for": "Planting time in California, depth, harvest"
+        },
+        {
+          "name": "Texas A&M AgriLife, Garlic crop guide",
+          "url": "https://aggie-horticulture.tamu.edu/vegetable/wp-content/uploads/sites/10/2011/10/garlic.pdf",
+          "used_for": "Cold needed for bulbs"
+        }
+      ]
+    },
+    {
+      "slug": "strawberry",
+      "name": "Strawberry",
+      "one": "Strawberry",
+      "many": "strawberries",
+      "pageSlug": "strawberries",
+      "season": "cool",
+      "daysToHarvest": [
+        0,
+        0
+      ],
+      "spacingIn": "18-24",
+      "rowSpacingIn": "36-48",
+      "depthIn": "plants set with the middle of the crown level with the soil",
+      "minSoilTempF": null,
+      "sunHours": "8 (6 min)",
+      "watchOut": "Pinch off the flowers of June-bearing plants the first year, and only the first flush on day-neutral and everbearing plants, so they put their energy into roots and runners (Colorado State, Penn State; Oregon State says it is not needed).",
+      "rules": [
+        {
+          "zones": [
+            3,
+            7
+          ],
+          "actions": [
+            {
+              "method": "transplant",
+              "weeks": [
+                -3,
+                0
+              ],
+              "label": "Plant dormant plants"
+            }
+          ],
+          "note": "Sources give months or soil condition, not weeks: \"as early as you can work the soil\" (Oregon State), April and early May (Penn State), March or April (Illinois), by the end of April in Durham, NH (UNH). Dormant plants need not wait for the last frost (Utah State). Potted plants go in after the risk of frost is past (Minnesota). Our window, 3 weeks before to the last frost, falls inside each of these.",
+          "source_name": "Penn State Extension, Growing strawberries",
+          "url": "https://extension.psu.edu/growing-strawberries",
+          "quote": "in April and early May, as soon as the soil is in good condition."
+        }
+      ],
+      "noRuleNote": "In zones 8 to 10 strawberries are often planted in fall: NC State sets plants from October to March in the North Carolina coastal plain. No source gives that as a frost-based rule, so we show no dates there. Ask your county extension office.",
+      "harvestNote": "June-bearing plants fruit the year after planting. Day-neutral plants fruit about 10 weeks after planting, the same year.",
+      "sources": [
+        {
+          "name": "Penn State Extension, Growing strawberries",
+          "url": "https://extension.psu.edu/growing-strawberries",
+          "used_for": "April and early May planting, spacing, first-year flowers"
+        },
+        {
+          "name": "Oregon State Extension EC 1307, Growing strawberries in your home garden",
+          "url": "https://extension.oregonstate.edu/catalog/ec-1307-growing-strawberries-your-home-garden",
+          "used_for": "Planting as soon as the soil can be worked, crown depth, June-bearing harvest"
+        },
+        {
+          "name": "University of Illinois Extension, Growing strawberries",
+          "url": "https://extension.illinois.edu/small-fruits/growing-strawberries",
+          "used_for": "March or April planting"
+        },
+        {
+          "name": "Utah State Extension, How to grow strawberries in your garden",
+          "url": "https://extension.usu.edu/yardandgarden/research/strawberries-in-the-garden",
+          "used_for": "Dormant plants need not wait for the last frost, spacing"
+        },
+        {
+          "name": "University of Minnesota Extension, Growing strawberries in the home garden",
+          "url": "https://extension.umn.edu/fruit/growing-strawberries-home-garden",
+          "used_for": "Potted plants after frost, spacing, sun"
+        },
+        {
+          "name": "UNH Extension, Growing day-neutral strawberries in New Hampshire",
+          "url": "https://extension.unh.edu/sites/default/files/migrated_unmanaged_files/Resource007790_Rep11405.pdf",
+          "used_for": "Day-neutral harvest about 10 weeks after planting"
+        },
+        {
+          "name": "Colorado State Extension 7.000, Strawberries for the home garden",
+          "url": "https://extension.colostate.edu/topic-areas/yard-garden/strawberries-for-the-home-garden-7-000/",
+          "used_for": "First-year flowers, sun"
+        },
+        {
+          "name": "NC State Extension Gardener Handbook, ch. 14 Small fruits",
+          "url": "https://content.ces.ncsu.edu/extension-gardener-handbook/14-small-fruits",
+          "used_for": "Fall planting in the North Carolina coastal plain, crown depth"
+        }
+      ]
+    }
+  ]
+}

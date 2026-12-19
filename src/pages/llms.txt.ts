@@ -4,6 +4,7 @@ import { zones } from '@/lib/calendar';
 import { citiesForZone, hasTypicalFrost, dayOfYear, formatMonthDay } from '@/lib/cities';
 import { ganttPath } from '@/lib/gantt';
 import { SITE } from '@/lib/site';
+import { companionPages } from '@/lib/companions';
 import { lastChanged, SITE_CONTENT_PATHS } from '@/lib/updated';
 
 /**
@@ -55,6 +56,13 @@ ${zones
     (z) =>
       `- [Zone ${z.zone} planting calendar (${z.zone}a & ${z.zone}b)](${SITE.origin}/planting-calendar/zone-${z.zone}/): Month-by-month planting windows for zone ${z.zone}, a planting chart image (${SITE.origin}${ganttPath(z.zone)}), what the ${z.zone}a/${z.zone}b letter does and does not mean, and NOAA 1991-2020 frost dates at 50/30/10% probability for ${citiesForZone(z.zone).map((c) => `${c.city}, ${c.state}`).join('; ')}. Default zone approximation: last frost ${z.lastFrost}, first frost ${z.firstFrost}, ${z.seasonDays} frost-free days.`
   )
+  .join('\n')}
+
+## Companion planting
+
+- [Companion planting chart for 12 vegetables](${SITE.origin}/companion-planting/): What grows well together and what to keep apart, every pairing marked by its evidence (tested in a study, extension advice, listed on a chart with no reason, or not supported) with its source.
+${companionPages
+  .map((p) => `- [${p.one} companion plants](${SITE.origin}${p.path}): ${p.good.filter((x) => x.evidence === 'tested').length} pairings tested in a study, ${p.good.length} to plant with, ${p.avoid.length} to keep apart, each sourced; planting windows for ${p.many} in zones 3-10.`)
   .join('\n')}
 
 ## Guides

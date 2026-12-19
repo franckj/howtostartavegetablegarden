@@ -1,0 +1,216 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import AnswerBox from '@/components/AnswerBox.astro';
+import Faq from '@/components/Faq.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import NextSteps from '@/components/NextSteps.astro';
+import { zones, cropRowsForZone } from '@/lib/calendar';
+import {
+  companionPages, EVIDENCE_LABEL, EVIDENCE_HELP, generalSources, listOf, inProse, sourcesOf,
+  type CompanionPage, type Pairing,
+} from '@/lib/companions';
+import { GUIDE_LINKS, faqSchema, breadcrumbSchema, humanDate } from '@/lib/site';
+import { lastChanged } from '@/lib/updated';
+
+export const getStaticPaths: GetStaticPaths = () =>
+  companionPages.map((page) => ({ params: { crop: page.crop.slug }, props: { page } }));
+
+const { page } = Astro.props as { page: CompanionPage };
+const { crop, one, many, good, avoid, claim } = page;
+const dateModified = lastChanged([
+  'src/pages/companion-planting/[crop].astro', 'src/data/companions.json', 'src/data/crops.json',
+  'src/data/zones.json', 'src/lib/companions.ts',
+], '2026-12-19');
+
+const title = `${one} Companion Plants: What to Grow With ${cap(many)} (and What Not To)`;
+const h1 = `${one} companion plants: what to grow with ${many}, and what to keep away`;
+function cap(s: string) { return s[0].toUpperCase() + s.slice(1); }
+
+const tested = good.filter((p) => p.evidence === 'tested');
+const advice = good.filter((p) => p.evidence === 'advice');
+const chart = good.filter((p) => p.evidence === 'chart');
+const avoidReasoned = avoid.filter((p) => p.evidence !== 'chart');
+const names = (xs: Pairing[]) => listOf(xs.map((p) => inProse(p.partner)));
+
+// The short answer is generated from the data, so it can never disagree with the tables.
+const answer: string[] = [];
+if (tested.length) {
+  answer.push(`The best-supported companions for ${many} are ${names(tested)}: a field or greenhouse study found a benefit.${advice.length ? ` ${cap(names(advice))} also ${advice.length > 1 ? 'make' : 'makes'} sense, for a practical reason given below.` : ''}`);
+} else if (advice.length) {
+  answer.push(`No study has tested a companion for ${many} directly. The best-supported pairing${advice.length > 1 ? 's are' : ' is'} ${names(advice)}, for a practical reason a university extension service gives.`);
+} else {
+  answer.push(`No study and no extension service gives a tested reason for any companion of ${many}. Companion charts list ${names(chart)}, without saying why.`);
+}
+if (avoid.length) {
+  answer.push(`Keep ${many} away from ${names(avoidReasoned.length ? avoidReasoned : avoid)}${avoidReasoned.length && avoidReasoned.length < avoid.length ? `; charts also list ${names(avoid.filter((p) => p.evidence === 'chart'))}, with no reason` : ''}.`);
+}
+
+// Partner names that have their own page here get a link.
+const LINKS: [RegExp, string][] = companionPages.map((p) => [
+  new RegExp(`^(${p.crop.slug === 'bush-beans' ? 'bush beans|pole beans|beans' : p.crop.slug === 'peas' ? 'peas' : p.crop.slug})`, 'i'),
+  p.path,
+]);
+const linkFor = (partner: string) => {
+  const hit = LINKS.find(([re, path]) => re.test(partner) && path !== page.path);
+  return hit ? hit[1] : null;
+};
+
+const zoneRows = zones.map((z) => ({ zone: z.zone, row: cropRowsForZone(z).find((r) => r.crop.slug === crop.slug)! }));
+
+const best = good[0];
+const faqs = [
+  {
+    q: `What is the best companion plant for ${many}?`,
+    a: best
+      ? `${best.partner}. ${best.benefit} Source: ${best.source_name}.`
+      : `No source we trust names one.`,
+  },
+  {
+    q: `What should you not plant next to ${many}?`,
+    a: avoid.length
+      ? avoid.map((p) => `${p.partner}: ${p.benefit}`).join(' ')
+      : `None of the university sources we checked names a plant to keep away from ${many}. Space them properly and rotate the bed each year.`,
+  },
+  {
+    q: `Does companion planting really work for ${many}?`,
+    a: `Some pairings do, most are tradition. ${tested.length ? `For ${many}, ${tested.length} pairing${tested.length > 1 ? 's have' : ' has'} a study behind ${tested.length > 1 ? 'them' : 'it'}. ` : `For ${many}, no pairing has a study behind it. `}Washington State University Extension sums up the rest: "${generalSources[0].quote}"`,
+  },
+  {
+    q: `How far apart should ${many} be planted?`,
+    a: `${crop.spacingIn} inches apart in the row, rows ${crop.rowSpacingIn} inches apart. A companion goes in the space between, not on top of that spacing.`,
+  },
+];
+
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Companion planting', path: '/companion-planting/' },
+  { name: one, path: page.path },
+];
+
+const description = `What to plant with ${many} and what to keep away, each pairing marked by its evidence: tested in a study, extension advice, chart only, or not supported. Sources linked.`;
+const sources = sourcesOf(page);
+const next = [
+  { href: '/companion-planting/', title: 'Companion planting chart: all 12 crops', blurb: 'Every pairing on this site in one table, with the evidence for each.' },
+  GUIDE_LINKS.find((g) => g.href === '/planting-calendar/')!,
+  GUIDE_LINKS.find((g) => g.href === '/easiest-vegetables-for-beginners/')!,
+];
+---
+
+<BaseLayout {title} {description} path={page.path} {dateModified} schema={[faqSchema(faqs), breadcrumbSchema(crumbs)]}>
+  <Breadcrumbs items={crumbs} />
+
+  <div class="wrap page-head prose">
+    <p class="eyebrow">Companion planting</p>
+    <h1>{h1}</h1>
+    <p class="updated">Last updated {humanDate(dateModified)}</p>
+  </div>
+
+  <div class="wrap prose">
+    <AnswerBox>
+      {answer.map((p) => <p>{p}</p>)}
+    </AnswerBox>
+
+    <h2 id="plant-with">What to plant with {many}</h2>
+    <p>Strongest evidence first. Each line links to the page it comes from.</p>
+    <div class="table-wrap">
+      <table class="companions">
+        <thead>
+          <tr><th scope="col">Plant with</th><th scope="col">Why</th><th scope="col">Evidence</th></tr>
+        </thead>
+        <tbody>
+          {good.map((p) => {
+            const href = linkFor(p.partner);
+            return (
+              <tr>
+                <th scope="row">{href ? <a href={href}>{p.partner}</a> : p.partner}</th>
+                <td>{p.benefit} <a class="src" href={p.url} rel="noopener">Source</a></td>
+                <td class="evcol"><span class={`ev ev--${p.evidence}`}>{EVIDENCE_LABEL[p.evidence]}</span></td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="keep-away">What not to plant with {many}</h2>
+    {avoid.length ? (
+      <div class="table-wrap">
+        <table class="companions">
+          <thead>
+            <tr><th scope="col">Keep apart</th><th scope="col">Why</th><th scope="col">Evidence</th></tr>
+          </thead>
+          <tbody>
+            {avoid.map((p) => {
+              const href = linkFor(p.partner);
+              return (
+                <tr>
+                  <th scope="row">{href ? <a href={href}>{p.partner}</a> : p.partner}</th>
+                  <td>{p.benefit} <a class="src" href={p.url} rel="noopener">Source</a></td>
+                  <td class="evcol"><span class={`ev ev--${p.evidence}`}>{EVIDENCE_LABEL[p.evidence]}</span></td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    ) : (
+      <p>None of the university sources we checked names a plant to keep away from {many}. Give them their spacing and move them to a different bed each year.</p>
+    )}
+
+    {claim.length > 0 && (
+      <>
+        <h2 id="not-supported">Often claimed for {many}, not supported</h2>
+        <ul>
+          {claim.map((p) => (
+            <li><strong>{p.partner}.</strong> {p.benefit} <a class="src" href={p.url} rel="noopener">Source</a></li>
+          ))}
+        </ul>
+      </>
+    )}
+
+    <h2 id="evidence">How to read the evidence labels</h2>
+    <dl class="ev-help">
+      {(['tested', 'advice', 'chart', 'unproven'] as const).map((e) => (
+        <>
+          <dt><span class={`ev ev--${e}`}>{EVIDENCE_LABEL[e]}</span></dt>
+          <dd>{EVIDENCE_HELP[e]}</dd>
+        </>
+      ))}
+    </dl>
+
+    <h2 id="when-to-plant">When to plant {many}, by zone</h2>
+    <p>
+      {crop.name} spacing: {crop.spacingIn} inches in the row, rows {crop.rowSpacingIn} inches apart, {crop.depthIn} inch deep,
+      {' '}{crop.sunHours} hours of sun. Dates are for a typical last frost in each zone; the
+      {' '}<a href="/planting-calendar/">planting calendar</a> recalculates them from your own frost dates.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col">Zone</th><th scope="col">Start indoors</th><th scope="col">Plant outdoors</th><th scope="col">Harvest from</th></tr>
+        </thead>
+        <tbody>
+          {zoneRows.map(({ zone, row }) => (
+            <tr>
+              <th scope="row"><a href={`/planting-calendar/zone-${zone}/`}>Zone {zone}</a></th>
+              <td>{row.indoors ?? '-'}</td>
+              <td style="white-space:normal">{row.outdoors}</td>
+              <td>{row.harvest}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <Faq {faqs} />
+
+    <h2 id="sources">Sources</h2>
+    <ul class="sources">
+      {sources.map((s) => <li><a href={s.url} rel="noopener">{s.name}</a></li>)}
+      {!sources.some((s) => s.url === generalSources[0].url) && <li><a href={generalSources[0].url} rel="noopener">{generalSources[0].name}</a></li>}
+    </ul>
+
+    <NextSteps links={next} heading="Keep going" />
+  </div>
+</BaseLayout>

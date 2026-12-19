@@ -1595,3 +1595,28 @@ caption {
     min-width: 8.5rem;
   }
 }
+
+/* ---------- companion planting (2026-12-19) ---------- */
+
+.companions tbody th { white-space: normal; min-width: 8rem; }
+.companions tbody td { white-space: normal; }
+.companions td.evcol { white-space: nowrap; }
+.ev {
+  display: inline-block;
+  font-size: var(--fs-xs);
+  font-weight: 650;
+  padding: 2px 9px;
+  border-radius: var(--r-full);
+  white-space: nowrap;
+}
+.ev--tested { background: var(--leaf-light); color: var(--easy); }
+.ev--advice { background: #e6eef5; color: #2c5876; }
+.ev--chart { background: #f9f1dd; color: var(--medium); }
+.ev--unproven { background: #f8e9e1; color: var(--harder); }
+.src { font-size: var(--fs-xs); white-space: nowrap; }
+.ev-help dt { margin-top: var(--sp-3); }
+.ev-help dd { margin: var(--sp-1) 0 0; color: var(--ink-soft); font-size: var(--fs-sm); }
+.crop-links { columns: 2; }
+.crop-links li { break-inside: avoid; }
+.sources { font-size: var(--fs-sm); }
+.row-sub { display: block; font-size: var(--fs-xs); font-weight: 500; }

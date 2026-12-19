@@ -124,7 +124,7 @@ After a meaningful content change: `node scripts/indexnow.mjs` (key file already
 
 ## Ads and affiliate links
 
-**Google AdSense is live** (publisher `ca-pub-3174922327325961`, added 2026-09-12). The tag is
+**The AdSense tag is on every page since 2026-09-12, but the site is not approved to show ads**: Franck's AdSense Sites page on 2026-12-19 shows the site "Getting ready", ownership verified, review requested 2026-12-19 16:30 (Google: "usually takes a few days, but in some cases can take 2-4 weeks"). Until it is approved, no ads show and nothing is earned. Publisher `ca-pub-3174922327325961`. The tag is
 `SITE.adsensePublisherId` in `src/lib/site.ts` and renders from `BaseLayout.astro` — set that
 string to `''` to pull the tag sitewide. Two deliberate details:
 
@@ -438,7 +438,7 @@ section); `HowTo` + `FAQPage` on home; `Dataset` + `FAQPage` on calendar pages, 
 ## Measured at launch
 
 Lighthouse (local preview, Playwright Chromium, **pre-AdSense**): performance 100, accessibility
-100, best practices 100, SEO 100 on home, spoke and calendar. Auto ads landed 2026-09-12 and
+100, best practices 100, SEO 100 on home, spoke and calendar. The ad tag went in 2026-09-12 (site not approved as of 2026-12-19) and
 these have not been re-measured since — treat them as a v1 baseline, not the current site. No horizontal overflow at 375px or
 768px on any route. Calendar island: no page errors, `localStorage` zone persistence works.
 
@@ -515,7 +515,7 @@ Paris-based operator. Change `src/content/pages/terms-of-service.md` if that is 
 
 ## Not built (deliberately)
 
-No affiliate links, no newsletter, no first-party cookies. Ads: AdSense went live 2026-09-12
+No affiliate links, no newsletter, no first-party cookies. Ads: the AdSense tag went in 2026-09-12 (site under review since 2026-12-19)
 (see Ads and affiliate links) — the "no ads / cookie-free" posture no longer holds and the
 privacy policy has been corrected. Update the privacy policy *before* adding a newsletter or
 any other tracker.

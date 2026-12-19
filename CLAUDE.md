@@ -169,7 +169,7 @@ disclosure above the links, which is how it renders.
 page: an inline queue stub (`window.plausible` / `window.events`), then
 `<script defer data-no-forms src="https://e.franckj.com/s.js">`. The site sends no custom events:
 the counter records clicks to other sites (`Outbound Link: Click`, with the URL) and file downloads
-by itself; `data-no-forms` keeps form submissions out. Page views: Cloudflare Web Analytics, and since 2026-12-01 the counter too (`data-pageviews="always"` on its tag, recorded as `pageview`).
+by itself; `data-no-forms` keeps form submissions out. Page views: Cloudflare Web Analytics, and since 2026-12-01 the counter too (`data-pageviews="always"` on its tag, recorded as `pageview`). **Since 2026-12-19 the site is on the counter's detailed list** (`DETAIL_SITES` in ops `events/wrangler.toml`; Franck "Go - add detailed traffic tracking", then "deploy"): city, internet provider, device, browser, a daily visitor code, time on page and in-site clicks; the privacy page says so and must keep saying so. Report: `python3 -I events/q.py report howtostartavegetablegarden.com` in ops. No request log (`hits`) yet: it needs the counter's HITS service binding in `functions/_middleware.js`.
 
 Two gotchas, both already handled:
 
